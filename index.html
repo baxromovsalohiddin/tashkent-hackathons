@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hackathons in Tashkent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical and local, a tool for a builder in Tashkent
+   IDEA: the Uzbek hackathon year as a wall calendar: what is on now, what comes back when
+   PICTURE: a 12-month grid of the recurring Uzbek hackathons, current month lit
+   COLOUR and TYPE: flag blue field, white, ink, green for "open", red hairline and red for "closing"; Outfit + Inter
+   LAYOUT: blue band with headline, figures and the year grid; then now-in-Uzbekistan cards, then online list */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08161d);--ink:light-dark(#0c2430,#e6f3f7);--mute:light-dark(#47606b,#9ab4be);
+--blue:light-dark(#0099b5,#0b4253);--bink:light-dark(#ffffff,#e6f3f7);--card:light-dark(#f2f9fb,#0f2530);
+--line:light-dark(#d3e5ea,#1d4150);--grn:light-dark(#14872f,#3fcf63);--red:light-dark(#ce1126,#ff5a6b);
+--cell:light-dark(rgba(255,255,255,.16),rgba(255,255,255,.05))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--blue);color:var(--bink);border-bottom:4px solid var(--red)}
+.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.top h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+.lede{margin:12px 0 0;max-width:62ch;font-size:17px}
+.lang{display:flex;gap:4px;background:rgba(0,0,0,.15);padding:4px;border-radius:12px}
+.lang button{min-height:40px;min-width:44px;border:0;border-radius:9px;background:transparent;color:inherit;font:600 14px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--bink);color:var(--blue)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:24px 0 4px}
+.stat b{display:block;font:700 clamp(30px,4vw,44px)/1 Outfit,sans-serif}
+.stat span{font-size:14px}
+.yr{margin-top:22px;background:var(--cell);border-radius:14px;padding:12px}
+.yr h2{font-size:19px;font-weight:600;margin:2px 4px 10px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.m{background:var(--cell);border-radius:10px;padding:8px 6px;min-height:132px;display:flex;flex-direction:column;gap:5px}
+.m.now{background:var(--bink);color:var(--blue)}
+.m b{font:600 14px Outfit,sans-serif}
+.m button{all:unset;cursor:pointer;font-size:12px;line-height:1.25;padding:3px 5px;border-radius:6px;background:rgba(0,0,0,.14);overflow-wrap:anywhere}
+.m.now button{background:light-dark(#e3f4f8,#123744);color:var(--ink)}
+.m button:focus-visible{outline:2px solid var(--red)}
+.hint{font-size:13px;margin:8px 4px 0}
+.sec{border-top:1px solid var(--line)}
+.sec h2,#now h2{font-size:clamp(26px,3vw,34px);font-weight:600}
+.sub{color:var(--mute);margin:8px 0 18px;max-width:70ch}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:20px}
+.card.flash{box-shadow:0 0 0 3px var(--red)}
+.card h3{font-size:19px;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute)}
+.meta span{white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.tag.prize{border-color:var(--grn);color:var(--grn);font-weight:600}
+.st{font:600 14px Outfit,sans-serif}
+.st.open{color:var(--grn)}.st.closing{color:var(--red)}.st.closed{color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.star{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.star[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-size:13px;color:var(--mute);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{white-space:nowrap}
+tr{scroll-margin-top:20px}
+tr.flash td{background:light-dark(#fde8ea,#3a1218)}
+.ctl{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+label{font-size:13px;color:var(--mute);display:block}
+input,select{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.empty{padding:40px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.srcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:4px 24px;padding:0;margin:0;list-style:none}
+.srcs li{padding:10px 0;border-bottom:1px solid var(--line)}
+.srcs b{display:block}
+@media(max-width:900px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl .q{grid-column:1/-1}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.card,tr td{transition:box-shadow .6s,background .6s}}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<div class="bar">
+<h1 data-t="title">Hackathons in Tashkent</h1>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button></div>
+</div>
+<p class="lede" data-t="lede">What is on in Tashkent now, and the hackathons that come back to the city every year so you can plan ahead.</p>
+<div class="stats" id="stats"></div>
+<div class="yr">
+<h2 data-t="year">The Tashkent hackathon year</h2>
+<div class="grid" id="grid"></div>
+<p class="hint" data-t="hint">Based on when each event ran in 2026. Tap a name to see details.</p>
+</div>
+</div>
+</header>
+
+<section class="band" id="now">
+<div class="wrap">
+<h2 data-t="nowH">In Tashkent this month and next</h2>
+<p class="sub" data-t="nowS">Some December events closed registration in November. Check each link for the latest.</p>
+<div class="list" id="uzList"></div>
+</div>
+</section>
+
+<section class="band sec" id="yearly">
+<div class="wrap">
+<h2 data-t="recH">Every year in Tashkent</h2>
+<p class="sub" data-t="recS">These ran in 2026 and are likely to return in 2027. Registration usually opens 3 to 6 weeks before.</p>
+<table class="stack" id="rec"><thead><tr><th data-t="cMonth">When</th><th data-t="cName">Hackathon</th><th data-t="cCity">City</th><th data-t="cPrize">2026 prize</th><th data-t="cWho">Who</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+</section>
+
+<section class="band sec">
+<div class="wrap">
+<h2 data-t="srcH">Where new hackathons appear first</h2>
+<p class="sub" data-t="srcS">This page was gathered on 2 December 2026 and does not update itself.</p>
+<ul class="srcs">
+<li><a href="https://hackathons.uz/en/"><b>hackathons.uz</b></a><span class="note">Calendar of tech events in Uzbekistan</span></li>
+<li><a href="https://choyxona.tech/en/events/"><b>Startup Choyxona</b></a><span class="note">Central Asia events calendar, updated daily. Telegram: <a href="https://t.me/startupchoyxona">@startupchoyxona</a></span></li>
+<li><a href="https://t.me/startupbaseuz"><b>@startupbaseuz</b></a><span class="note">Telegram: IT Park startup news and calls</span></li>
+<li><a href="https://www.it-park.uz/en/itpark/news"><b>IT Park Uzbekistan</b></a><span class="note">National and regional hackathons</span></li>
+<li><a href="https://ai-hackathon.uz/"><b>ai-hackathon.uz</b></a><span class="note">National AI Hackathon stages</span></li>
+<li><a href="https://eventflow.uz/en/"><b>eventflow.uz</b></a><span class="note">Registration for many local events</span></li>
+<li><a href="https://gdg.community.dev/gdg-tashkent/"><b>GDG Tashkent</b></a><span class="note">Build with AI hackathons</span></li>
+</ul>
+</div>
+</section>
+
+<script>
+{
+const DAY=864e5,now=new Date();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T={
+en:{title:"Hackathons in Tashkent",lede:"What is on in Tashkent now, and the hackathons that come back to the city every year so you can plan ahead.",year:"The Tashkent hackathon year",hint:"Based on when each event ran in 2026. Tap a name to see details.",nowH:"In Tashkent this month and next",nowS:"Some December events closed registration in November. Check each link for the latest.",recH:"Every year in Tashkent",recS:"These ran in 2026 and are likely to return in 2027. Registration usually opens 3 to 6 weeks before.",cMonth:"When",cName:"Hackathon",cCity:"City",cPrize:"2026 prize",cWho:"Who",onH:"Online, open from Uzbekistan",onS:"Worldwide online hackathons with no country limit listed. Check each event's rules for prize eligibility.",search:"Search",theme:"Theme",allT:"All themes",sort:"Sort",sEnd:"Deadline soonest",sName:"Name A–Z",soon:"Ends this week",saved:"Saved ★",srcH:"Where new hackathons appear first",srcS:"This page was gathered on 2 December 2026 and does not update itself.",ph:"Name or theme, e.g. AI",allC:"All of Uzbekistan",tash:"In Tashkent",noneC:"Nothing in Tashkent in this list right now.",st1:"in Tashkent now or next",st2:"held every year",st3:"online, open to you",open:"Registration open",closing:"Registration closes today",closed:"Registration closed",live:"Happening now",details:"Details",left:d=>d<=0?"Ends today":d+" days left",starts:d=>"Starts in "+d+" days",ended:"Ended",n:n=>n+(n===1?" hackathon":" hackathons"),none:"Nothing matches. Clear the search or a filter.",online:"Online",months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]},
+uz:{title:"Toshkentdagi xakatonlar",lede:"Toshkentda hozir nima bo'layapti va shaharda har yili qaytadigan xakatonlar, oldindan rejalashtirish uchun.",year:"Toshkentda xakatonlar yili",hint:"2026-yildagi sanalar asosida. Batafsil ko'rish uchun nomni bosing.",nowH:"Toshkentda shu oy va keyingi oy",nowS:"Ba'zi dekabr tadbirlarida ro'yxatdan o'tish noyabrda yopilgan. Eng so'nggi ma'lumot uchun havolani tekshiring.",recH:"Toshkentda har yili",recS:"Bular 2026-yilda o'tkazildi va 2027-yilda qaytishi kutilmoqda. Ro'yxatdan o'tish odatda 3–6 hafta oldin ochiladi.",cMonth:"Qachon",cName:"Xakaton",cCity:"Shahar",cPrize:"2026 mukofoti",cWho:"Kimlar uchun",onH:"Onlayn, O'zbekistondan ochiq",onS:"Mamlakat cheklovi ko'rsatilmagan onlayn xakatonlar. Mukofot shartlarini har bir tadbir qoidalarida tekshiring.",search:"Qidirish",theme:"Mavzu",allT:"Barcha mavzular",sort:"Saralash",sEnd:"Muddati yaqinroq",sName:"Nomi A–Z",soon:"Shu hafta tugaydi",saved:"Saqlanganlar ★",srcH:"Yangi xakatonlar birinchi qayerda chiqadi",srcS:"Bu sahifa 2026-yil 2-dekabrda yig'ilgan va o'zi yangilanmaydi.",ph:"Nomi yoki mavzu, masalan AI",allC:"Butun O'zbekiston",tash:"Toshkentda",noneC:"Hozircha bu ro'yxatda Toshkentda tadbir yo'q.",st1:"Toshkentda hozir yoki tez orada",st2:"har yili o'tkaziladi",st3:"onlayn, siz uchun ochiq",open:"Ro'yxat ochiq",closing:"Ro'yxat bugun yopiladi",closed:"Ro'yxat yopilgan",live:"Hozir bo'lyapti",details:"Batafsil",left:d=>d<=0?"Bugun tugaydi":d+" kun qoldi",starts:d=>d+" kundan keyin boshlanadi",ended:"Tugagan",n:n=>n+" ta xakaton",none:"Hech narsa topilmadi. Qidiruv yoki filtrni tozalang.",online:"Onlayn",months:["Yan","Fev","Mar","Apr","May","Iyn","Iyl","Avg","Sen","Okt","Noy","Dek"]},
+ru:{title:"Хакатоны в Ташкенте",lede:"Что проходит в Ташкенте сейчас и какие хакатоны возвращаются в город каждый год, чтобы планировать заранее.",year:"Год хакатонов в Ташкенте",hint:"По датам 2026 года. Нажмите на название, чтобы увидеть детали.",nowH:"В Ташкенте в этом и следующем месяце",nowS:"У некоторых декабрьских событий регистрация закрылась в ноябре. Проверяйте актуальность по ссылке.",recH:"Каждый год в Ташкенте",recS:"Эти хакатоны прошли в 2026 году и, скорее всего, вернутся в 2027. Регистрация обычно открывается за 3–6 недель.",cMonth:"Когда",cName:"Хакатон",cCity:"Город",cPrize:"Призы 2026",cWho:"Для кого",onH:"Онлайн, открыто из Узбекистана",onS:"Онлайн-хакатоны без указанных ограничений по стране. Условия получения призов смотрите в правилах.",search:"Поиск",theme:"Тема",allT:"Все темы",sort:"Сортировка",sEnd:"Ближайший дедлайн",sName:"Название А–Я",soon:"Заканчивается на этой неделе",saved:"Сохранённые ★",srcH:"Где новые хакатоны появляются первыми",srcS:"Страница собрана 2 декабря 2026 года и сама не обновляется.",ph:"Название или тема, например AI",allC:"Весь Узбекистан",tash:"В Ташкенте",noneC:"Сейчас в этом списке нет событий в Ташкенте.",st1:"в Ташкенте сейчас или скоро",st2:"проходят каждый год",st3:"онлайн, открыты для вас",open:"Регистрация открыта",closing:"Регистрация закрывается сегодня",closed:"Регистрация закрыта",live:"Идёт сейчас",details:"Подробнее",left:d=>d<=0?"Заканчивается сегодня":"Осталось дней: "+d,starts:d=>"Начало через "+d+" дн.",ended:"Завершён",n:n=>"Хакатонов: "+n,none:"Ничего не найдено. Очистите поиск или фильтр.",online:"Онлайн",months:["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"]}};
+const dt=s=>new Date(s+"T00:00:00+05:00"),de=s=>new Date(s+"T23:59:59+05:00");
+
+// In Uzbekistan now/next. reg = registration deadline (Tashkent date), "" if not published
+const UZ=[
+{n:"Competition & Consumer Protection AI Challenge 2026",s:"2026-12-02",e:"2026-12-04",city:"Tashkent",prize:"150M UZS",th:"AI, govtech",reg:"2026-11-21",who:"Open teams",u:"https://hackaton.fairtech.uz/",note:"48-hour build with mentors. 70M UZS for 1st place, plus job offers from partners."},
+{n:"National AI Hackathon 2026: Grand Final",s:"2026-12-01",e:"2026-12-20",city:"Tashkent",prize:"Prizes + investment",th:"AI: health, cybersecurity, education",reg:"2026-06-22",who:"Regional stage winners",u:"https://ai-hackathon.uz/",note:"Exact December dates not yet published. Run by IT Park."},
+{n:"Uzspace Hackathon (satellite data, GIS + AI)",s:"2026-12-05",e:"2026-12-06",city:"Tashkent",prize:"",th:"Space, GIS, AI",reg:"2026-11-25",who:"Open teams",u:"https://hackathon.uzspace.uz/",note:"24 hours at Turin Polytechnic University, with the Latvian IT Cluster."},
+{n:"Uzum Future Makers: Ideathon & Vibecoding Day",s:"2026-12-06",e:"2026-12-06",city:"Tashkent",prize:"10M UZS",th:"Product, AI prototyping",reg:"2026-12-02",who:"Tashkent university students, teams of 4–5",u:"https://www.uzum-hackathon.com/",note:"No coding needed. Ideathon in the morning, build a prototype with AI tools in the afternoon. Free, in English."},
+{n:"AI Ideathon by AI Alliance & School 21",s:"2026-12-05",e:"2026-12-06",city:"Tashkent",prize:"",th:"AI ideas",reg:"2026-12-03",who:"Open, in person",u:"https://go.choyxona.tech/ai-ideathon-alliance-school-3dec2026",note:"Two-day AI ideathon at School 21. Found via Startup Choyxona."},
+{n:"National Founder Cup Tashkent",s:"2026-12-05",e:"2026-12-05",city:"Tashkent",prize:"",th:"Startups, AI",reg:"",who:"Startup founders",u:"https://aistartify.com",note:"International startup competition with online AI Startify incubation and a Demo Day pitch. Found via Startup Choyxona."},
+{n:"Pizza Pitch Fergana",s:"2026-12-06",e:"2026-12-06",city:"Fergana",prize:"",th:"Startup pitch",reg:"2026-12-04",who:"Startups in Fergana",u:"https://go.choyxona.tech/pizza-pitch-fergana-4dec2026",note:"Pitch to investors at 10:30. Apply by 4 Dec, 20:00. Found via Startup Choyxona."},
+{n:"President Tech Award 2026: bootcamp stage",s:"2026-12-10",e:"2026-12-17",city:"Tashkent",prize:"",th:"Startups",reg:"",who:"Selected startups",u:"https://t.me/startupbaseuz/9236",note:"Mentoring and bootcamp run by 500 Global for the Best Startup Project track."},
+{n:"IJCO 2026 Global Finals (cyber CTF)",s:"2026-12-11",e:"2026-12-16",city:"Tashkent",prize:"",th:"Cybersecurity",reg:"2026-10-28",who:"School students, years 7–13, by invitation",u:"https://smo-testing.com/steam-ijco/",note:"Workshops then a team capture-the-flag contest."},
+{n:"Huawei ICT Competition: Uzbekistan national final",s:"2026-12-15",e:"2026-12-15",city:"Online",prize:"Trip to regional final",th:"Network, cloud, AI",reg:"2026-10-31",who:"University students in Uzbekistan",u:"https://e.huawei.com/en/talent/#/ict-academy/ict-competition/regional-competition",note:"Winners go to the Middle East & Central Asia final in March 2027."},
+{n:"Land of Startups (new international competition)",s:"2027-04-01",e:"2027-04-30",city:"Tashkent",prize:"$5M pool",th:"AI, fintech, gamedev, B2B",reg:"",who:"Startups, including from abroad",u:"https://www.spot.uz/en/2026/11/09/land-of-startups",note:"First edition starts April 2027. Application dates not yet announced."}
+].filter(h=>h.city.includes("Tashkent")).map((h,i)=>({...h,id:"u"+i,S:dt(h.s),E:de(h.e),R:h.reg?de(h.reg):null}));
+
+// Recurring yearly. m = months it ran in 2026
+const REC=[
+{n:"ActInSpace Uzbekistan",m:[1,2],city:"Tashkent",prize:"",who:"Students",u:"https://actinspace.org/"},
+{n:"National AI Hackathon (Tashkent stage + final)",m:[11,12],city:"Tashkent (city stage + national final)",prize:"Prizes + investment",who:"Anyone, teams",u:"https://ai-hackathon.uz/"},
+{n:"CBU Coding Hackathon (Central Bank)",m:[3],city:"Tashkent",prize:"350M UZS",who:"Developers, fintech",u:"https://cbu.uz/en/"},
+{n:"CAU Tech Hackathon",m:[3],city:"Tashkent",prize:"",who:"University students, international",u:"https://tuit.uz/en/post/cau-tech-hackathon-2026"},
+{n:"Cursor AI Hackathon Tashkent",m:[4],city:"Tashkent",prize:"",who:"All levels, free",u:"https://startupbase.uz/en/events/cursor-ai-hackathon-2026-to-be-held-in-tashkent"},
+{n:"GDG Tashkent: Build with AI",m:[4,5],city:"Tashkent",prize:"",who:"All levels, free",u:"https://gdg.community.dev/gdg-tashkent/"},
+{n:"National Transport Hackathon",m:[8],city:"Tashkent",prize:"",who:"Teams",u:"https://hackathon.mintrans.uz/"},
+{n:"35 LVL Game Jam (IT Park)",m:[8],city:"Tashkent + online",prize:"",who:"Game developers",u:"https://startupbase.uz/uz/events/35-lvl-game-jam"},
+{n:"IT Park Code Cup",m:[8],city:"Online qualifier, Tashkent final",prize:"",who:"Competitive programmers",u:"https://www.it-park.uz/en/itpark/news/winners-of-the-it-park-code-cup-team-contest-announced"},
+{n:"AI Tinkerers Tashkent hackathon",m:[9],city:"Tashkent",prize:"",who:"AI builders",u:"https://tashkent.aitinkerers.org/"},
+{n:"Techstars Startup Weekend",m:[9],city:"Tashkent",prize:"",who:"Anyone with an idea",u:"https://startupweekend.uz/"},
+{n:"Uzum Cybersecurity Hackathon",m:[10],city:"Tashkent",prize:"60M UZS",who:"Security teams",u:"https://uzum-hackathon.uz/"},
+{n:"WIUT Hackathon",m:[10],city:"Tashkent",prize:"",who:"University students",u:"https://hackathon.wiut.uz/"},
+{n:"CYBERKENT national cyber competition",m:[10],city:"Tashkent",prize:"",who:"Security teams",u:"https://cyberkent.uz/en"},
+{n:"ICPC Uzbekistan",m:[10,11],city:"Tashkent",prize:"",who:"University students",u:"https://nerc.icpc.global/subregions/uzbekistan.html"},
+{n:"NASA Space Apps Challenge Tashkent",m:[11],city:"Tashkent",prize:"",who:"Anyone, teams",u:"https://www.spaceappschallenge.org/"},
+{n:"FinTech Hackathon (INHA University)",m:[11],city:"Tashkent",prize:"50M UZS",who:"Students and developers",u:"https://hackathon.inha.uz/"},
+{n:"LexHackathon (legal tech)",m:[11],city:"Tashkent",prize:"",who:"Teams",u:"https://eventflow.uz/en/events/lexhackathon-2026"},
+{n:"UzHack: Uzbekistan–Malaysia Tech Bridge",m:[11],city:"Online + Malaysia final",prize:"90M UZS + MacBooks",who:"Uzbek citizens in Malaysia, under 30",u:"https://uzhack.uz/en"},
+{n:"Uzspace Hackathon",m:[12],city:"Tashkent",prize:"",who:"Teams",u:"https://hackathon.uzspace.uz/"},
+{n:"Competition & Consumer Protection AI Challenge",m:[12],city:"Tashkent",prize:"150M UZS",who:"Teams",u:"https://hackaton.fairtech.uz/"}
+].filter(h=>h.city.includes("Tashkent")).map((h,i)=>({...h,id:"r"+i}));
+
+
+let st={city:"",lang:"en",q:"",theme:"",sort:"end",soon:false,fav:false},favs=new Set();
+try{st=Object.assign(st,JSON.parse(localStorage.getItem("hfu-st")||"{}"));favs=new Set(JSON.parse(localStorage.getItem("hfu-fav")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("hfu-st",JSON.stringify(st));localStorage.setItem("hfu-fav",JSON.stringify([...favs]))}catch(e){}};
+const L=()=>T[st.lang]||T.en;
+const fd=d=>{try{return new Intl.DateTimeFormat(st.lang==="ru"?"ru-RU":st.lang==="uz"?"uz-Latn-UZ":"en-GB",{day:"numeric",month:"short",timeZone:"Asia/Tashkent"}).format(d)}catch(e){return d.toISOString().slice(0,10)}};
+const range=(a,b)=>fd(a)===fd(b)?fd(a):fd(a)+" – "+fd(b);
+const inCity=h=>true;
+const days=d=>Math.ceil((d-now)/DAY);
+const flash=el=>{if(!el)return;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)};
+
+function statusOf(h){const t=L();
+ if(h.E<now)return["closed",t.ended];
+ if(h.R&&h.R>=now)return days(h.R)<=1?["closing",t.closing]:["open",t.open];
+ if(h.S<=now)return["open",t.live];
+ if(h.R)return["closed",t.closed];
+ return["open",t.starts(days(h.S))]}
+
+function renderUZ(){const t=L();
+ $("uzList").innerHTML=UZ.filter(h=>h.E>=now&&inCity(h)).sort((a,b)=>a.S-b.S).map(h=>{const[c,lab]=statusOf(h);return `<article class="card" id="c-${h.id}">
+<h3>${esc(h.n)}</h3>
+<div class="meta"><span>${range(h.S,h.E)}</span><span>${esc(h.city==="Online"?t.online:h.city)}</span></div>
+<div class="tags">${h.prize?`<span class="tag prize">${esc(h.prize)}</span>`:""}<span class="tag">${esc(h.th)}</span></div>
+<p class="note">${esc(h.who)}. ${esc(h.note)}</p>
+<div class="foot"><span class="st ${c}">${esc(lab)}</span><a class="go" href="${esc(h.u)}" target="_blank" rel="noopener">${t.details}</a></div></article>`}).join("")||`<div class="empty">${t.noneC}</div>`}
+
+function renderRec(){const t=L();
+ $("rec").tBodies[0].innerHTML=REC.filter(inCity).map(h=>`<tr id="c-${h.id}"><td class="n">${h.m.map(m=>t.months[m-1]).join(", ")}</td><td><b>${esc(h.n)}</b></td><td>${esc(h.city)}</td><td class="n">${esc(h.prize)}</td><td>${esc(h.who)}</td><td><a href="${esc(h.u)}" target="_blank" rel="noopener">${t.details}</a></td></tr>`).join("");
+ const cur=+new Intl.DateTimeFormat("en",{month:"numeric",timeZone:"Asia/Tashkent"}).format(now);
+ $("grid").innerHTML=t.months.map((mn,i)=>`<div class="m ${i+1===cur?"now":""}"><b>${mn}</b>${REC.filter(h=>h.m.includes(i+1)&&inCity(h)).map(h=>`<button type="button" data-j="${h.id}">${esc(h.n.replace(/\s*\(.*\)/,"").replace(/:.*$/,""))}</button>`).join("")}</div>`).join("")}
+
+
+function renderAll(){const t=L();document.documentElement.lang=st.lang;
+ document.querySelectorAll("[data-t]").forEach(el=>{const v=t[el.dataset.t];if(typeof v==="string")el.textContent=v});
+ document.title=t.title;
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===st.lang));
+ const nUZ=UZ.filter(h=>h.E>=now).length;
+ $("stats").innerHTML=[[nUZ,t.st1],[REC.length,t.st2]].map(s=>`<div class="stat"><b>${s[0]}</b><span>${esc(s[1])}</span></div>`).join("");
+ document.querySelectorAll("#rec td[data-l]").forEach(c=>c.removeAttribute("data-l"));
+ renderUZ();renderRec()}
+
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(b){st.lang=b.dataset.l;renderAll();save()}});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(b)flash($("c-"+b.dataset.j))});
+renderAll();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
