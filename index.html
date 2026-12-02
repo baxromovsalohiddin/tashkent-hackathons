@@ -111,6 +111,14 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 </div>
 </section>
 
+<section class="band sec" id="tg" hidden>
+<div class="wrap">
+<h2 data-t="tgH">Fresh from Telegram</h2>
+<p class="sub" data-t="tgS">Recent posts about hackathons and competitions from Uzbek startup channels, picked up automatically. Open the post for dates and registration.</p>
+<div class="list" id="tgList"></div>
+</div>
+</section>
+
 <section class="band sec" id="yearly">
 <div class="wrap">
 <h2 data-t="recH">Every year in Tashkent</h2>
@@ -122,7 +130,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <section class="band sec">
 <div class="wrap">
 <h2 data-t="srcH">Where new hackathons appear first</h2>
-<p class="sub" data-t="srcS">This page was gathered on 2 December 2026 and does not update itself.</p>
+<p class="sub"><span data-t="srcS">New events are fetched automatically every day.</span> <span id="upd"></span></p>
 <ul class="srcs">
 <li><a href="https://hackathons.uz/en/"><b>hackathons.uz</b></a><span class="note">Calendar of tech events in Uzbekistan</span></li>
 <li><a href="https://choyxona.tech/en/events/"><b>Startup Choyxona</b></a><span class="note">Central Asia events calendar, updated daily. Telegram: <a href="https://t.me/startupchoyxona">@startupchoyxona</a></span></li>
@@ -141,9 +149,9 @@ const DAY=864e5,now=new Date();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const T={
-en:{title:"Hackathons in Tashkent",lede:"What is on in Tashkent now, and the hackathons that come back to the city every year so you can plan ahead.",year:"The Tashkent hackathon year",hint:"Based on when each event ran in 2026. Tap a name to see details.",nowH:"In Tashkent this month and next",nowS:"Some December events closed registration in November. Check each link for the latest.",recH:"Every year in Tashkent",recS:"These ran in 2026 and are likely to return in 2027. Registration usually opens 3 to 6 weeks before.",cMonth:"When",cName:"Hackathon",cCity:"City",cPrize:"2026 prize",cWho:"Who",onH:"Online, open from Uzbekistan",onS:"Worldwide online hackathons with no country limit listed. Check each event's rules for prize eligibility.",search:"Search",theme:"Theme",allT:"All themes",sort:"Sort",sEnd:"Deadline soonest",sName:"Name A–Z",soon:"Ends this week",saved:"Saved ★",srcH:"Where new hackathons appear first",srcS:"This page was gathered on 2 December 2026 and does not update itself.",ph:"Name or theme, e.g. AI",allC:"All of Uzbekistan",tash:"In Tashkent",noneC:"Nothing in Tashkent in this list right now.",st1:"in Tashkent now or next",st2:"held every year",st3:"online, open to you",open:"Registration open",closing:"Registration closes today",closed:"Registration closed",live:"Happening now",details:"Details",left:d=>d<=0?"Ends today":d+" days left",starts:d=>"Starts in "+d+" days",ended:"Ended",n:n=>n+(n===1?" hackathon":" hackathons"),none:"Nothing matches. Clear the search or a filter.",online:"Online",months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]},
-uz:{title:"Toshkentdagi xakatonlar",lede:"Toshkentda hozir nima bo'layapti va shaharda har yili qaytadigan xakatonlar, oldindan rejalashtirish uchun.",year:"Toshkentda xakatonlar yili",hint:"2026-yildagi sanalar asosida. Batafsil ko'rish uchun nomni bosing.",nowH:"Toshkentda shu oy va keyingi oy",nowS:"Ba'zi dekabr tadbirlarida ro'yxatdan o'tish noyabrda yopilgan. Eng so'nggi ma'lumot uchun havolani tekshiring.",recH:"Toshkentda har yili",recS:"Bular 2026-yilda o'tkazildi va 2027-yilda qaytishi kutilmoqda. Ro'yxatdan o'tish odatda 3–6 hafta oldin ochiladi.",cMonth:"Qachon",cName:"Xakaton",cCity:"Shahar",cPrize:"2026 mukofoti",cWho:"Kimlar uchun",onH:"Onlayn, O'zbekistondan ochiq",onS:"Mamlakat cheklovi ko'rsatilmagan onlayn xakatonlar. Mukofot shartlarini har bir tadbir qoidalarida tekshiring.",search:"Qidirish",theme:"Mavzu",allT:"Barcha mavzular",sort:"Saralash",sEnd:"Muddati yaqinroq",sName:"Nomi A–Z",soon:"Shu hafta tugaydi",saved:"Saqlanganlar ★",srcH:"Yangi xakatonlar birinchi qayerda chiqadi",srcS:"Bu sahifa 2026-yil 2-dekabrda yig'ilgan va o'zi yangilanmaydi.",ph:"Nomi yoki mavzu, masalan AI",allC:"Butun O'zbekiston",tash:"Toshkentda",noneC:"Hozircha bu ro'yxatda Toshkentda tadbir yo'q.",st1:"Toshkentda hozir yoki tez orada",st2:"har yili o'tkaziladi",st3:"onlayn, siz uchun ochiq",open:"Ro'yxat ochiq",closing:"Ro'yxat bugun yopiladi",closed:"Ro'yxat yopilgan",live:"Hozir bo'lyapti",details:"Batafsil",left:d=>d<=0?"Bugun tugaydi":d+" kun qoldi",starts:d=>d+" kundan keyin boshlanadi",ended:"Tugagan",n:n=>n+" ta xakaton",none:"Hech narsa topilmadi. Qidiruv yoki filtrni tozalang.",online:"Onlayn",months:["Yan","Fev","Mar","Apr","May","Iyn","Iyl","Avg","Sen","Okt","Noy","Dek"]},
-ru:{title:"Хакатоны в Ташкенте",lede:"Что проходит в Ташкенте сейчас и какие хакатоны возвращаются в город каждый год, чтобы планировать заранее.",year:"Год хакатонов в Ташкенте",hint:"По датам 2026 года. Нажмите на название, чтобы увидеть детали.",nowH:"В Ташкенте в этом и следующем месяце",nowS:"У некоторых декабрьских событий регистрация закрылась в ноябре. Проверяйте актуальность по ссылке.",recH:"Каждый год в Ташкенте",recS:"Эти хакатоны прошли в 2026 году и, скорее всего, вернутся в 2027. Регистрация обычно открывается за 3–6 недель.",cMonth:"Когда",cName:"Хакатон",cCity:"Город",cPrize:"Призы 2026",cWho:"Для кого",onH:"Онлайн, открыто из Узбекистана",onS:"Онлайн-хакатоны без указанных ограничений по стране. Условия получения призов смотрите в правилах.",search:"Поиск",theme:"Тема",allT:"Все темы",sort:"Сортировка",sEnd:"Ближайший дедлайн",sName:"Название А–Я",soon:"Заканчивается на этой неделе",saved:"Сохранённые ★",srcH:"Где новые хакатоны появляются первыми",srcS:"Страница собрана 2 декабря 2026 года и сама не обновляется.",ph:"Название или тема, например AI",allC:"Весь Узбекистан",tash:"В Ташкенте",noneC:"Сейчас в этом списке нет событий в Ташкенте.",st1:"в Ташкенте сейчас или скоро",st2:"проходят каждый год",st3:"онлайн, открыты для вас",open:"Регистрация открыта",closing:"Регистрация закрывается сегодня",closed:"Регистрация закрыта",live:"Идёт сейчас",details:"Подробнее",left:d=>d<=0?"Заканчивается сегодня":"Осталось дней: "+d,starts:d=>"Начало через "+d+" дн.",ended:"Завершён",n:n=>"Хакатонов: "+n,none:"Ничего не найдено. Очистите поиск или фильтр.",online:"Онлайн",months:["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"]}};
+en:{title:"Hackathons in Tashkent",lede:"What is on in Tashkent now, and the hackathons that come back to the city every year so you can plan ahead.",year:"The Tashkent hackathon year",hint:"Based on when each event ran in 2026. Tap a name to see details.",nowH:"In Tashkent this month and next",nowS:"Some December events closed registration in November. Check each link for the latest.",recH:"Every year in Tashkent",recS:"These ran in 2026 and are likely to return in 2027. Registration usually opens 3 to 6 weeks before.",cMonth:"When",cName:"Hackathon",cCity:"City",cPrize:"2026 prize",cWho:"Who",onH:"Online, open from Uzbekistan",onS:"Worldwide online hackathons with no country limit listed. Check each event's rules for prize eligibility.",search:"Search",theme:"Theme",allT:"All themes",sort:"Sort",sEnd:"Deadline soonest",sName:"Name A–Z",soon:"Ends this week",saved:"Saved ★",srcH:"Where new hackathons appear first",srcS:"New events are fetched automatically every day.",tgH:"Fresh from Telegram",tgS:"Recent posts about hackathons and competitions from Uzbek startup channels, picked up automatically. Open the post for dates and registration.",found:s=>"Found on "+s,upd:d=>"Last update: "+d+".",post:"Open post",ph:"Name or theme, e.g. AI",allC:"All of Uzbekistan",tash:"In Tashkent",noneC:"Nothing in Tashkent in this list right now.",st1:"in Tashkent now or next",st2:"held every year",st3:"online, open to you",open:"Registration open",closing:"Registration closes today",closed:"Registration closed",live:"Happening now",details:"Details",left:d=>d<=0?"Ends today":d+" days left",starts:d=>"Starts in "+d+" days",ended:"Ended",n:n=>n+(n===1?" hackathon":" hackathons"),none:"Nothing matches. Clear the search or a filter.",online:"Online",months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]},
+uz:{title:"Toshkentdagi xakatonlar",lede:"Toshkentda hozir nima bo'layapti va shaharda har yili qaytadigan xakatonlar, oldindan rejalashtirish uchun.",year:"Toshkentda xakatonlar yili",hint:"2026-yildagi sanalar asosida. Batafsil ko'rish uchun nomni bosing.",nowH:"Toshkentda shu oy va keyingi oy",nowS:"Ba'zi dekabr tadbirlarida ro'yxatdan o'tish noyabrda yopilgan. Eng so'nggi ma'lumot uchun havolani tekshiring.",recH:"Toshkentda har yili",recS:"Bular 2026-yilda o'tkazildi va 2027-yilda qaytishi kutilmoqda. Ro'yxatdan o'tish odatda 3–6 hafta oldin ochiladi.",cMonth:"Qachon",cName:"Xakaton",cCity:"Shahar",cPrize:"2026 mukofoti",cWho:"Kimlar uchun",onH:"Onlayn, O'zbekistondan ochiq",onS:"Mamlakat cheklovi ko'rsatilmagan onlayn xakatonlar. Mukofot shartlarini har bir tadbir qoidalarida tekshiring.",search:"Qidirish",theme:"Mavzu",allT:"Barcha mavzular",sort:"Saralash",sEnd:"Muddati yaqinroq",sName:"Nomi A–Z",soon:"Shu hafta tugaydi",saved:"Saqlanganlar ★",srcH:"Yangi xakatonlar birinchi qayerda chiqadi",srcS:"Yangi tadbirlar har kuni avtomatik yig'iladi.",tgH:"Telegramdan yangiliklar",tgS:"O'zbek startap kanallaridagi xakaton va tanlovlar haqidagi so'nggi postlar, avtomatik yig'ilgan. Sana va ro'yxatdan o'tish uchun postni oching.",found:s=>s+" saytidan topildi",upd:d=>"Oxirgi yangilanish: "+d+".",post:"Postni ochish",ph:"Nomi yoki mavzu, masalan AI",allC:"Butun O'zbekiston",tash:"Toshkentda",noneC:"Hozircha bu ro'yxatda Toshkentda tadbir yo'q.",st1:"Toshkentda hozir yoki tez orada",st2:"har yili o'tkaziladi",st3:"onlayn, siz uchun ochiq",open:"Ro'yxat ochiq",closing:"Ro'yxat bugun yopiladi",closed:"Ro'yxat yopilgan",live:"Hozir bo'lyapti",details:"Batafsil",left:d=>d<=0?"Bugun tugaydi":d+" kun qoldi",starts:d=>d+" kundan keyin boshlanadi",ended:"Tugagan",n:n=>n+" ta xakaton",none:"Hech narsa topilmadi. Qidiruv yoki filtrni tozalang.",online:"Onlayn",months:["Yan","Fev","Mar","Apr","May","Iyn","Iyl","Avg","Sen","Okt","Noy","Dek"]},
+ru:{title:"Хакатоны в Ташкенте",lede:"Что проходит в Ташкенте сейчас и какие хакатоны возвращаются в город каждый год, чтобы планировать заранее.",year:"Год хакатонов в Ташкенте",hint:"По датам 2026 года. Нажмите на название, чтобы увидеть детали.",nowH:"В Ташкенте в этом и следующем месяце",nowS:"У некоторых декабрьских событий регистрация закрылась в ноябре. Проверяйте актуальность по ссылке.",recH:"Каждый год в Ташкенте",recS:"Эти хакатоны прошли в 2026 году и, скорее всего, вернутся в 2027. Регистрация обычно открывается за 3–6 недель.",cMonth:"Когда",cName:"Хакатон",cCity:"Город",cPrize:"Призы 2026",cWho:"Для кого",onH:"Онлайн, открыто из Узбекистана",onS:"Онлайн-хакатоны без указанных ограничений по стране. Условия получения призов смотрите в правилах.",search:"Поиск",theme:"Тема",allT:"Все темы",sort:"Сортировка",sEnd:"Ближайший дедлайн",sName:"Название А–Я",soon:"Заканчивается на этой неделе",saved:"Сохранённые ★",srcH:"Где новые хакатоны появляются первыми",srcS:"Новые события собираются автоматически каждый день.",tgH:"Свежее из Telegram",tgS:"Последние посты о хакатонах и конкурсах из узбекских стартап-каналов, собранные автоматически. Даты и регистрация в самом посте.",found:s=>"Найдено на "+s,upd:d=>"Обновлено: "+d+".",post:"Открыть пост",ph:"Название или тема, например AI",allC:"Весь Узбекистан",tash:"В Ташкенте",noneC:"Сейчас в этом списке нет событий в Ташкенте.",st1:"в Ташкенте сейчас или скоро",st2:"проходят каждый год",st3:"онлайн, открыты для вас",open:"Регистрация открыта",closing:"Регистрация закрывается сегодня",closed:"Регистрация закрыта",live:"Идёт сейчас",details:"Подробнее",left:d=>d<=0?"Заканчивается сегодня":"Осталось дней: "+d,starts:d=>"Начало через "+d+" дн.",ended:"Завершён",n:n=>"Хакатонов: "+n,none:"Ничего не найдено. Очистите поиск или фильтр.",online:"Онлайн",months:["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"]}};
 const dt=s=>new Date(s+"T00:00:00+05:00"),de=s=>new Date(s+"T23:59:59+05:00");
 
 // In Uzbekistan now/next. reg = registration deadline (Tashkent date), "" if not published
@@ -204,12 +212,28 @@ function statusOf(h){const t=L();
  if(h.R)return["closed",t.closed];
  return["open",t.starts(days(h.S))]}
 
+let AUTO=[],POSTS=[],UPD="";
+const STOP=new Set(["the","and","for","with","from","tashkent","toshkent","ташкент","ташкенте","by","in","of","2026","2027"]);
+const wds=s=>new Set(s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2&&!STOP.has(w)));
+const same=(a,b)=>{const A=wds(a),B=wds(b);if(!A.size||!B.size)return false;let n=0;A.forEach(w=>{if(B.has(w))n++});return n/Math.min(A.size,B.size)>=0.7};
+const ALL=()=>UZ.concat(AUTO);
+function loadAuto(d){
+
+ AUTO=(d.events||[]).filter(e=>e&&e.n&&e.s&&e.e&&/^\d{4}-\d\d-\d\d$/.test(e.s)&&/^\d{4}-\d\d-\d\d$/.test(e.e)&&/^https:\/\//.test(e.u||"")).filter(e=>!UZ.some(h=>h.u===e.u||same(h.n,e.n))).map((e,i)=>({n:String(e.n),S:dt(e.s),E:de(e.e),R:null,city:"Tashkent",prize:"",th:"",who:"",note:String(e.note||""),u:e.u,src:String(e.src||""),id:"a"+i}));
+ POSTS=(d.posts||[]).filter(p=>p&&/^https:\/\/t\.me\//.test(p.u||""));
+ UPD=String(d.updated||"").slice(0,10);
+}
+function renderTG(){const t=L();
+ $("tg").hidden=!POSTS.length;
+ $("tgList").innerHTML=POSTS.map(p=>`<article class="card"><h3>${esc(p.title)}</h3><div class="meta"><span>@${esc(p.ch)}</span><span>${esc(p.d)}</span></div><p class="note">${esc(p.text)}</p><div class="foot"><span></span><a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">${t.post}</a></div></article>`).join("");
+ $("upd").textContent=UPD?t.upd(UPD):"";
+}
 function renderUZ(){const t=L();
- $("uzList").innerHTML=UZ.filter(h=>h.E>=now&&inCity(h)).sort((a,b)=>a.S-b.S).map(h=>{const[c,lab]=statusOf(h);return `<article class="card" id="c-${h.id}">
+ $("uzList").innerHTML=ALL().filter(h=>h.E>=now&&inCity(h)).sort((a,b)=>a.S-b.S).map(h=>{const[c,lab]=statusOf(h);return `<article class="card" id="c-${h.id}">
 <h3>${esc(h.n)}</h3>
 <div class="meta"><span>${range(h.S,h.E)}</span><span>${esc(h.city==="Online"?t.online:h.city)}</span></div>
-<div class="tags">${h.prize?`<span class="tag prize">${esc(h.prize)}</span>`:""}<span class="tag">${esc(h.th)}</span></div>
-<p class="note">${esc(h.who)}. ${esc(h.note)}</p>
+<div class="tags">${h.prize?`<span class="tag prize">${esc(h.prize)}</span>`:""}${h.th?`<span class="tag">${esc(h.th)}</span>`:""}${h.src?`<span class="tag">${esc(t.found(h.src))}</span>`:""}</div>
+<p class="note">${h.who?esc(h.who)+". ":""}${esc(h.note)}</p>
 <div class="foot"><span class="st ${c}">${esc(lab)}</span><a class="go" href="${esc(h.u)}" target="_blank" rel="noopener">${t.details}</a></div></article>`}).join("")||`<div class="empty">${t.noneC}</div>`}
 
 function renderRec(){const t=L();
@@ -222,14 +246,15 @@ function renderAll(){const t=L();document.documentElement.lang=st.lang;
  document.querySelectorAll("[data-t]").forEach(el=>{const v=t[el.dataset.t];if(typeof v==="string")el.textContent=v});
  document.title=t.title;
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===st.lang));
- const nUZ=UZ.filter(h=>h.E>=now).length;
+ const nUZ=ALL().filter(h=>h.E>=now).length;
  $("stats").innerHTML=[[nUZ,t.st1],[REC.length,t.st2]].map(s=>`<div class="stat"><b>${s[0]}</b><span>${esc(s[1])}</span></div>`).join("");
  document.querySelectorAll("#rec td[data-l]").forEach(c=>c.removeAttribute("data-l"));
- renderUZ();renderRec()}
+ renderUZ();renderRec();renderTG()}
 
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(b){st.lang=b.dataset.l;renderAll();save()}});
 $("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(b)flash($("c-"+b.dataset.j))});
 renderAll();
+fetch("events.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){loadAuto(d);renderAll()}}).catch(()=>{});
 }
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
