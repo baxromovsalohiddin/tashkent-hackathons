@@ -4,92 +4,140 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hackathons in Tashkent</title>
-<meta name="description" content="Upcoming hackathons, ideathons and tech competitions in Tashkent, updated every day.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Upcoming hackathons, ideathons and tech competitions in Tashkent. Updated every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, practical; one list you can scan in five seconds
-   IDEA: a tear-off desk calendar: each event is a date block with one line beside it
-   PICTURE: the stack of date blocks itself; the next event on top
-   COLOUR and TYPE: flag blue band, white page, ink, green "open", red "closing"; Outfit + Inter
-   LAYOUT: slim blue header, three tabs, one narrow column of rows that open on tap */
+/* Palette: lapis #1F3C88 (Registan tilework), turquoise #138A8A (open), madder #B5432F (closing),
+   ink #14202B, line #E3E8EE, page #FFFFFF. Type: Unbounded for the title only, Onest for everything else.
+   One memorable thing: the lapis hero with a girih star pattern and the next event set large inside it. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#08161d);--ink:light-dark(#0c2430,#e6f3f7);--mute:light-dark(#5a707a,#9ab4be);
---blue:light-dark(#0099b5,#0b4253);--bink:#ffffff;--soft:light-dark(#f2f9fb,#0f2530);
---line:light-dark(#e1ecef,#1a3a48);--grn:light-dark(#14872f,#3fcf63);--red:light-dark(#ce1126,#ff5a6b)}
+--bg:light-dark(#ffffff,#0d141c);--ink:light-dark(#14202b,#e8eef4);--mute:light-dark(#5d6b78,#93a3b3);--faint:light-dark(#8592a0,#6f8091);
+--line:light-dark(#e3e8ee,#1f2b37);--hover:light-dark(#f5f7fa,#131d27);
+--lapis:#1f3c88;--lapis2:light-dark(#1f3c88,#2a4ea8);--tq:light-dark(#0f7b7b,#3cc7c0);--madder:light-dark(#b5432f,#ff7a63);
+--chip-tq:light-dark(#e3f4f3,#10302f);--chip-md:light-dark(#fbe9e5,#3a1a14);--chip-gr:light-dark(#eef1f5,#1a2530)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;font-feature-settings:"tnum" 1}
 a{color:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
-header{background:var(--blue);color:var(--bink);border-bottom:3px solid var(--red);padding:28px 0 0}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h1{font:700 clamp(30px,5vw,44px)/1.05 Outfit,sans-serif;margin:0}
-.lede{margin:8px 0 18px;font-size:16px;opacity:.95}
-.lang{display:flex;gap:2px;background:rgba(0,0,0,.16);padding:3px;border-radius:10px;flex:none}
-.lang button{min-height:36px;min-width:40px;border:0;border-radius:8px;background:transparent;color:inherit;font:600 13px Inter,sans-serif;cursor:pointer}
-.lang button[aria-pressed=true]{background:#fff;color:#0c2430}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.tabs a{flex:none;padding:12px 16px 11px;border-radius:12px 12px 0 0;text-decoration:none;font:600 15px Outfit,sans-serif;color:var(--bink);opacity:.85;white-space:nowrap}
-.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
-.tabs b{font-weight:500;opacity:.7;margin-left:4px}
-main{padding:20px 0 40px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none}
+.brand svg{width:26px;height:26px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--mute);font:600 13px Onest,sans-serif;min-width:40px;min-height:32px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* hero */
+.hero{background:var(--lapis);color:#fff;position:relative;overflow:hidden}
+.hero .pat{position:absolute;inset:0;width:100%;height:100%;opacity:.13;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end;padding-top:64px;padding-bottom:64px}
+h1{font:600 clamp(34px,5.2vw,56px)/1.04 Unbounded,Onest,sans-serif;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+.lede{font-size:18px;line-height:1.5;margin:0;max-width:34ch;color:rgba(255,255,255,.86)}
+.facts{display:flex;gap:32px;margin-top:32px;font-size:14px;color:rgba(255,255,255,.75)}
+.facts b{display:block;font:600 28px/1.1 Onest,sans-serif;color:#fff}
+.next{background:#fff;color:#14202b;border-radius:16px;padding:24px;box-shadow:0 24px 48px -24px rgba(5,15,45,.55)}
+.next small{display:block;font-size:13px;font-weight:600;color:#1f3c88;margin-bottom:14px}
+.next h2{font:600 22px/1.25 Onest,sans-serif;margin:0 0 6px}
+.next p{margin:0 0 18px;color:#5d6b78;font-size:15px}
+.next .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.when{font-size:15px;font-weight:500;display:flex;gap:14px}.np{color:#0f7b7b}
+/* tabs */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+.tabs a{display:flex;align-items:center;gap:8px;padding:18px 0 16px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.tabs i{font-style:normal;font-size:12px;font-weight:600;background:var(--chip-gr);color:var(--mute);border-radius:999px;padding:1px 8px}
+main.wrap{padding-top:36px;padding-bottom:72px}
 .panel[hidden]{display:none}
-.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.intro{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.intro h2{font:600 22px Onest,sans-serif;margin:0}
+.intro p{margin:0;color:var(--mute);font-size:14px}
+/* rows */
+.list{border-top:1px solid var(--line)}
 .ev{border-bottom:1px solid var(--line)}
-.ev summary{list-style:none;display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:14px;align-items:center;padding:12px 4px;cursor:pointer;border-radius:10px}
-.ev summary::-webkit-details-marker{display:none}
-.ev summary:hover{background:var(--soft)}
-.ev summary:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
-.dt{background:var(--soft);border-radius:10px;text-align:center;padding:6px 0;line-height:1}
-.dt b{display:block;font:700 22px Outfit,sans-serif}
-.dt span{font-size:12px;color:var(--mute);text-transform:lowercase}
-.ev h3{font:600 17px/1.25 Outfit,sans-serif;margin:0 0 3px}
-.sub{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 10px}
-.sub span{white-space:nowrap}
-.st{font-weight:600}.st.open{color:var(--grn)}.st.closing{color:var(--red)}.st.closed{color:var(--mute)}
-.prize{color:var(--ink);font-weight:600}
-.chev{width:20px;height:20px;transition:transform .2s;color:var(--mute)}
+.ev>summary{list-style:none;display:grid;grid-template-columns:88px minmax(0,1fr) 170px 130px 24px;gap:20px;align-items:center;padding:18px 12px;margin:0 -12px;border-radius:10px;cursor:pointer}
+.ev>summary::-webkit-details-marker{display:none}
+.ev>summary:hover{background:var(--hover)}
+.ev>summary:focus-visible{outline:2px solid var(--lapis2);outline-offset:-2px}
+.d{font-size:14px;color:var(--mute);line-height:1.3}
+.d b{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.t h3{margin:0;font-size:16px;font-weight:600;line-height:1.35}
+.t span{display:block;font-size:14px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.open{background:var(--chip-tq);color:var(--tq)}.chip.closing{background:var(--chip-md);color:var(--madder)}.chip.soon{background:var(--chip-gr);color:var(--ink)}.chip.closed{background:var(--chip-gr);color:var(--faint)}
+.pz{font-size:15px;font-weight:600;text-align:right;white-space:nowrap}
+.pz:empty::before{content:"–";color:var(--faint);font-weight:400}
+.chev{width:20px;height:20px;color:var(--faint);transition:transform .18s ease}
 .ev[open] .chev{transform:rotate(180deg)}
-.more{padding:0 4px 16px 74px;font-size:15px}
-.more p{margin:0 0 10px;color:var(--mute)}
-.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
-.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-bottom:16px}
-.months button{min-height:52px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer;font:600 13px Inter,sans-serif;padding:4px 0}
-.months button i{display:block;font-style:normal;font-weight:500;font-size:12px;color:var(--mute)}
-.months button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.months button[aria-pressed=true] i{color:#fff}
-.months button:disabled{opacity:.4;cursor:default}
-.empty{padding:28px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
-.showall{margin-top:14px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
-footer{border-top:1px solid var(--line);padding:22px 0 36px;font-size:14px;color:var(--mute)}
-footer p{margin:0 0 6px}
-footer a{color:var(--ink)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-@media(max-width:600px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}.more{padding-left:4px}.ev summary{grid-template-columns:50px minmax(0,1fr) 18px;gap:12px}}
+.more{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;padding:0 12px 22px}
+.more>div{max-width:62ch}
+.more p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.more dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 16px;font-size:14px}
+.more dt{color:var(--faint)}.more dd{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--lapis);color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.btn:hover{background:#18306e}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--hover)}
+.btn:focus-visible,.tabs a:focus-visible,.lang button:focus-visible,.months button:focus-visible{outline:2px solid var(--lapis2);outline-offset:2px}
+/* months */
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:16px 0 20px}
+.months button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:56px;font:600 14px Onest,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.months button span{font-size:12px;font-weight:500;color:var(--faint)}
+.months button:hover:not(:disabled){border-color:var(--mute)}
+.months button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.months button[aria-pressed=true] span{color:inherit;opacity:.7}
+.months button:disabled{color:var(--faint);cursor:default;background:transparent;border-style:dashed}
+.empty{padding:48px 16px;text-align:center;color:var(--mute)}
+.morebtn{margin-top:20px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
+footer p{margin:0}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{color:var(--ink);text-decoration:none}footer a:hover{text-decoration:underline}
+@media(max-width:860px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:44px;padding-bottom:44px}
+ .ev>summary{grid-template-columns:64px minmax(0,1fr) 20px;grid-template-areas:"d t c" "d s c";gap:4px 14px;padding:16px 8px;margin:0 -8px}
+ .ev>summary .d{grid-area:d;align-self:start}.ev>summary .t{grid-area:t}.ev>summary .chip{grid-area:s;margin-top:6px}.ev>summary .pz{display:none}.ev>summary .chev{grid-area:c}
+ .more{grid-template-columns:minmax(0,1fr);padding:0 8px 20px 78px}
+ .months{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:520px){.wrap{padding:0 18px}.facts{gap:24px}.more{padding-left:8px}.lede{font-size:17px}.tabs{gap:22px}.next{padding:20px}}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
 </head>
 <body>
-<header>
-<div class="wrap">
-<div class="bar"><h1 data-t="title">Hackathons in Tashkent</h1>
-<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button></div></div>
-<p class="lede" id="lede"></p>
-<nav class="tabs" aria-label="Sections"><a href="#upcoming" data-tab="upcoming"><span data-t="tUp">Upcoming</span><b id="nUp"></b></a><a href="#yearly" data-tab="yearly"><span data-t="tYear">Every year</span></a><a href="#telegram" data-tab="telegram"><span data-t="tTg">From Telegram</span><b id="nTg"></b></a></nav>
+<div class="wrap top">
+<a class="brand" href="#upcoming"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f3c88"/><path fill="#fff" d="M16 5l3.2 5.6L25.5 9l-1.6 6.3L29 16l-5.1.7 1.6 6.3-6.3-1.6L16 27l-3.2-5.6L6.5 23l1.6-6.3L3 16l5.1-.7L6.5 9l6.3 1.6z" transform="translate(16 16) scale(.72) translate(-16 -16)"/></svg><span data-t="brand">Tashkent Hackathons</span></a>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button></div>
 </div>
-</header>
+
+<section class="hero">
+<svg class="pat" aria-hidden="true"><defs><pattern id="g" width="72" height="72" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.2"><path d="M36 8l8 20 20 8-20 8-8 20-8-20-20-8 20-8z"/><path d="M36 16l14 6 6 14-6 14-14 6-14-6-6-14 6-14z"/><path d="M0 0l8 8M72 0l-8 8M0 72l8-8M72 72l-8-8"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+<div class="wrap">
+<div>
+<h1 data-t="title">Hackathons in Tashkent</h1>
+<p class="lede" data-t="lede">Every hackathon, ideathon and tech competition happening in the city, collected from local sources each morning.</p>
+<div class="facts"><div><b id="fUp">0</b><span data-t="fUp">coming up</span></div><div><b id="fOpen">0</b><span data-t="fOpen">open for registration</span></div><div><b id="fYear">0</b><span data-t="fYear">yearly events</span></div></div>
+</div>
+<div id="next"></div>
+</div>
+</section>
+
+<div class="bar"><div class="wrap"><nav class="tabs" aria-label="Sections"><a href="#upcoming" data-tab="upcoming"><span data-t="tUp">Upcoming</span><i id="nUp"></i></a><a href="#yearly" data-tab="yearly"><span data-t="tYear">Calendar</span></a><a href="#telegram" data-tab="telegram"><span data-t="tTg">Telegram</span><i id="nTg"></i></a></nav></div></div>
 
 <main class="wrap">
-<section class="panel" id="p-upcoming"><p class="hint" data-t="hUp">Tap an event for details. Open registrations come first.</p><div id="upList"></div></section>
-<section class="panel" id="p-yearly" hidden><p class="hint" data-t="hYear">Hackathons that ran in Tashkent in 2026 and usually come back. Pick a month.</p><div class="months" id="months"></div><div id="yrList"></div></section>
-<section class="panel" id="p-telegram" hidden><p class="hint" data-t="hTg">Recent posts about hackathons in Tashkent from Uzbek startup channels, collected automatically.</p><div id="tgList"></div><button class="showall" id="tgMore" type="button" hidden></button></section>
+<section class="panel" id="p-upcoming"><div class="intro"><h2 data-t="hUp">Upcoming events</h2><p data-t="sUp">Open registrations first, then by date.</p></div><div class="list" id="upList"></div></section>
+<section class="panel" id="p-yearly" hidden><div class="intro"><h2 data-t="hYear">What happens when</h2><p data-t="sYear">Based on 2026. Most return each year, with registration opening 3 to 6 weeks before.</p></div><div class="months" id="months"></div><div class="list" id="yrList"></div></section>
+<section class="panel" id="p-telegram" hidden><div class="intro"><h2 data-t="hTg">From Telegram</h2><p data-t="sTg">Recent posts that mention a hackathon in Tashkent.</p></div><div class="list" id="tgList"></div><button class="btn ghost morebtn" id="tgMore" type="button" hidden></button></section>
 </main>
 
 <footer><div class="wrap">
 <p id="upd"></p>
-<p><span data-t="srcs">Sources:</span> <a href="https://hackathons.uz/en/">hackathons.uz</a> · <a href="https://choyxona.tech/en/events/">Startup Choyxona</a> · <a href="https://t.me/startupbaseuz">@startupbaseuz</a> · <a href="https://www.it-park.uz/en/itpark/news">IT Park</a> · <a href="https://ai-hackathon.uz/">ai-hackathon.uz</a> · <a href="https://eventflow.uz/en/">eventflow.uz</a></p>
-<p><a href="https://github.com/baxromovsalohiddin/tashkent-hackathons">GitHub</a></p>
+<nav aria-label="Sources"><span data-t="srcs">Sources</span><a href="https://hackathons.uz/en/">hackathons.uz</a><a href="https://choyxona.tech/en/events/">Startup Choyxona</a><a href="https://t.me/startupbaseuz">Startupbase</a><a href="https://www.it-park.uz/en/itpark/news">IT Park</a><a href="https://github.com/baxromovsalohiddin/tashkent-hackathons">GitHub</a></nav>
 </div></footer>
 
 <script>
@@ -99,9 +147,12 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dt=s=>new Date(s+"T00:00:00+05:00"),de=s=>new Date(s+"T23:59:59+05:00");
 const T={
-en:{title:"Hackathons in Tashkent",lede:n=>n?`${n} coming up. Updated every day.`:"Updated every day.",tUp:"Upcoming",tYear:"Every year",tTg:"From Telegram",hUp:"Tap an event for details. Open registrations come first.",hYear:"Hackathons that ran in Tashkent in 2026 and usually come back. Pick a month.",hTg:"Recent posts about hackathons in Tashkent from Uzbek startup channels, collected automatically.",srcs:"Sources:",open:"Registration open",closing:"Closes today",closed:"Registration closed",live:"On now",starts:d=>d<=1?"Starts tomorrow":"In "+d+" days",ended:"Ended",details:"Details and registration",post:"Open post",via:s=>"via "+s,none:"Nothing in this list right now.",noneM:"Nothing usually happens this month.",all:n=>"Show all "+n,upd:d=>"Last checked "+d+".",prize:"Prize",who:"Who",months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],ev:n=>n+(n===1?" event":" events")},
-uz:{title:"Toshkentdagi xakatonlar",lede:n=>n?`${n} ta tadbir yaqinda. Har kuni yangilanadi.`:"Har kuni yangilanadi.",tUp:"Yaqinda",tYear:"Har yili",tTg:"Telegramdan",hUp:"Batafsil uchun tadbirni bosing. Ro'yxat ochiqlari birinchi.",hYear:"2026-yilda Toshkentda o'tgan va odatda qaytadigan xakatonlar. Oyni tanlang.",hTg:"O'zbek startap kanallaridagi Toshkent xakatonlari haqidagi so'nggi postlar, avtomatik yig'ilgan.",srcs:"Manbalar:",open:"Ro'yxat ochiq",closing:"Bugun yopiladi",closed:"Ro'yxat yopilgan",live:"Hozir bo'lyapti",starts:d=>d<=1?"Ertaga boshlanadi":d+" kundan keyin",ended:"Tugagan",details:"Batafsil va ro'yxatdan o'tish",post:"Postni ochish",via:s=>s+" orqali",none:"Hozircha bu ro'yxat bo'sh.",noneM:"Bu oyda odatda tadbir bo'lmaydi.",all:n=>"Hammasini ko'rsatish ("+n+")",upd:d=>"Oxirgi tekshiruv: "+d+".",prize:"Mukofot",who:"Kimlar uchun",months:["Yan","Fev","Mar","Apr","May","Iyn","Iyl","Avg","Sen","Okt","Noy","Dek"],ev:n=>n+" ta tadbir"},
-ru:{title:"Хакатоны в Ташкенте",lede:n=>n?`Скоро: ${n}. Обновляется каждый день.`:"Обновляется каждый день.",tUp:"Скоро",tYear:"Каждый год",tTg:"Из Telegram",hUp:"Нажмите на событие, чтобы увидеть детали. Сначала открытые регистрации.",hYear:"Хакатоны, которые прошли в Ташкенте в 2026 году и обычно возвращаются. Выберите месяц.",hTg:"Свежие посты о хакатонах в Ташкенте из узбекских стартап-каналов, собранные автоматически.",srcs:"Источники:",open:"Регистрация открыта",closing:"Закрывается сегодня",closed:"Регистрация закрыта",live:"Идёт сейчас",starts:d=>d<=1?"Начнётся завтра":"Через "+d+" дн.",ended:"Завершён",details:"Подробнее и регистрация",post:"Открыть пост",via:s=>"через "+s,none:"Сейчас здесь пусто.",noneM:"В этом месяце обычно ничего нет.",all:n=>"Показать все ("+n+")",upd:d=>"Последняя проверка: "+d+".",prize:"Приз",who:"Для кого",months:["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"],ev:n=>"Событий: "+n}};
+en:{brand:"Tashkent Hackathons",title:"Hackathons in Tashkent",lede:"Every hackathon, ideathon and tech competition happening in the city, collected from local sources each morning.",fUp:"coming up",fOpen:"open for registration",fYear:"yearly events",tUp:"Upcoming",tYear:"Calendar",tTg:"Telegram",hUp:"Upcoming events",sUp:"Open registrations first, then by date.",hYear:"What happens when",sYear:"Based on 2026. Most return each year, with registration opening 3 to 6 weeks before.",hTg:"From Telegram",sTg:"Recent posts that mention a hackathon in Tashkent.",srcs:"Sources",
+ next:"Next to register for",nextLive:"Happening now",open:"Registration open",closing:"Closes today",closed:"Registration closed",live:"Happening now",soon:d=>d<=1?"Starts tomorrow":"Starts in "+d+" days",register:"Register",details:"View details",post:"Open in Telegram",src:"Source",who:"Who can join",prize:"Prize",dates:"Dates",none:"No upcoming events right now. Check the yearly calendar to see what's next.",noneTg:"No recent posts mention a Tashkent hackathon.",noneM:"Nothing usually runs this month.",all:n=>"Show all "+n+" posts",upd:d=>"Checked for new events on "+d+".",months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],ev:n=>n===1?"1 event":n+" events"},
+uz:{brand:"Toshkent xakatonlari",title:"Toshkentdagi xakatonlar",lede:"Shahardagi barcha xakaton, ideaton va texnologik tanlovlar, har kuni ertalab mahalliy manbalardan yig'iladi.",fUp:"yaqinda",fOpen:"ro'yxat ochiq",fYear:"yillik tadbirlar",tUp:"Yaqinda",tYear:"Taqvim",tTg:"Telegram",hUp:"Yaqindagi tadbirlar",sUp:"Avval ro'yxati ochiqlar, keyin sana bo'yicha.",hYear:"Qaysi oyda nima bo'ladi",sYear:"2026-yil asosida. Ko'pchiligi har yili qaytadi, ro'yxat 3–6 hafta oldin ochiladi.",hTg:"Telegramdan",sTg:"Toshkentdagi xakatonlar haqidagi so'nggi postlar.",srcs:"Manbalar",
+ next:"Navbatdagi ro'yxatdan o'tish",nextLive:"Hozir bo'lyapti",open:"Ro'yxat ochiq",closing:"Bugun yopiladi",closed:"Ro'yxat yopilgan",live:"Hozir bo'lyapti",soon:d=>d<=1?"Ertaga boshlanadi":d+" kundan keyin",register:"Ro'yxatdan o'tish",details:"Batafsil",post:"Telegramda ochish",src:"Manba",who:"Kimlar qatnashadi",prize:"Mukofot",dates:"Sanalar",none:"Hozircha yaqin tadbirlar yo'q. Keyingisini yillik taqvimdan ko'ring.",noneTg:"So'nggi postlarda Toshkent xakatonlari yo'q.",noneM:"Bu oyda odatda tadbir bo'lmaydi.",all:n=>"Barcha "+n+" postni ko'rsatish",upd:d=>"Yangi tadbirlar tekshirildi: "+d+".",months:["Yan","Fev","Mar","Apr","May","Iyn","Iyl","Avg","Sen","Okt","Noy","Dek"],ev:n=>n+" ta tadbir"},
+ru:{brand:"Хакатоны Ташкента",title:"Хакатоны в Ташкенте",lede:"Все хакатоны, идеатоны и технологические конкурсы города. Собираем из местных источников каждое утро.",fUp:"скоро",fOpen:"открыта регистрация",fYear:"ежегодных событий",tUp:"Скоро",tYear:"Календарь",tTg:"Telegram",hUp:"Ближайшие события",sUp:"Сначала открытые регистрации, затем по дате.",hYear:"Что и когда проходит",sYear:"По данным 2026 года. Большинство проходит ежегодно, регистрация открывается за 3–6 недель.",hTg:"Из Telegram",sTg:"Свежие посты о хакатонах в Ташкенте.",srcs:"Источники",
+ next:"Ближайшая регистрация",nextLive:"Идёт сейчас",open:"Регистрация открыта",closing:"Закрывается сегодня",closed:"Регистрация закрыта",live:"Идёт сейчас",soon:d=>d<=1?"Начнётся завтра":"Через "+d+" дн.",register:"Зарегистрироваться",details:"Подробнее",post:"Открыть в Telegram",src:"Источник",who:"Кто может участвовать",prize:"Приз",dates:"Даты",none:"Ближайших событий пока нет. Загляните в календарь года.",noneTg:"В свежих постах нет хакатонов в Ташкенте.",noneM:"В этом месяце обычно ничего не проходит.",all:n=>"Показать все посты ("+n+")",upd:d=>"Новые события проверены: "+d+".",months:["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"],ev:n=>"Событий: "+n}};
 
 const UZ=[
 {n:"Competition & Consumer Protection AI Challenge 2026",s:"2026-12-02",e:"2026-12-04",city:"Tashkent",prize:"150M UZS",th:"AI, govtech",reg:"2026-11-21",who:"Open teams",u:"https://hackaton.fairtech.uz/",note:"48-hour build with mentors. 70M UZS for 1st place, plus job offers from partners."},
@@ -140,6 +191,8 @@ const REC=[
 {n:"Competition & Consumer Protection AI Challenge",m:[12],city:"Tashkent",prize:"150M UZS",who:"Teams",u:"https://hackaton.fairtech.uz/"}
 ].filter(h=>h.city.includes("Tashkent")).map((h,i)=>({...h,id:"r"+i}));
 
+
+
 let AUTO=[],POSTS=[],UPD="",tgAll=false,month=0;
 let st={lang:"en"};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem("hfu-st")||"{}"))}catch(e){}
@@ -147,48 +200,58 @@ const save=()=>{try{localStorage.setItem("hfu-st",JSON.stringify({lang:st.lang})
 const L=()=>T[st.lang]||T.en;
 const loc=()=>st.lang==="ru"?"ru-RU":st.lang==="uz"?"uz-Latn-UZ":"en-GB";
 const fmt=(d,o)=>{try{return new Intl.DateTimeFormat(loc(),{timeZone:"Asia/Tashkent",...o}).format(d)}catch(e){return d.toISOString().slice(0,10)}};
+const dm=d=>fmt(d,{day:"numeric",month:"short"}).replace(".","");
 const days=d=>Math.ceil((d-now)/DAY);
 const STOP=new Set(["the","and","for","with","from","tashkent","toshkent","ташкент","ташкенте","by","in","of","2026","2027"]);
 const wds=s=>new Set(s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2&&!STOP.has(w)));
 const same=(a,b)=>{const A=wds(a),B=wds(b);if(!A.size||!B.size)return false;let n=0;A.forEach(w=>{if(B.has(w))n++});return n/Math.min(A.size,B.size)>=0.7};
 const ALL=()=>UZ.concat(AUTO);
 const isDate=s=>/^\d{4}-\d\d-\d\d$/.test(s||"");
+const range=h=>dm(h.S)===dm(h.E)?dm(h.S):dm(h.S)+" – "+dm(h.E);
+const chev='<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function statusOf(h){const t=L();
- if(h.E<now)return[3,"closed",t.ended];
- if(h.R&&h.R>=now)return days(h.R)<=1?[0,"closing",t.closing]:[0,"open",t.open];
+ if(h.E<now)return[3,"closed",t.closed];
+ if(h.R&&h.R>=now)return days(h.R)<=1?[0,"closing",t.closing]:[0.5,"open",t.open];
  if(h.S<=now)return[1,"open",t.live];
  if(h.R)return[2,"closed",t.closed];
- return[1,"open",t.starts(days(h.S))]}
+ return[1,"soon",t.soon(days(h.S))]}
+const upcoming=()=>ALL().filter(h=>h.E>=now).map(h=>({h,s:statusOf(h)})).sort((a,b)=>a.s[0]-b.s[0]||a.h.S-b.h.S);
 
-const chev='<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function renderHero(r){const t=L();
+ $("fUp").textContent=r.length;$("fOpen").textContent=r.filter(x=>x.s[0]<1).length;$("fYear").textContent=REC.length;
+ const n=r.find(x=>x.s[0]<1)||r.find(x=>x.s[0]===1);
+ if(!n){$("next").innerHTML="";return}
+ const h=n.h;
+ $("next").innerHTML=`<div class="next"><small>${n.s[0]<1?t.next:t.nextLive}</small><h2>${esc(h.n)}</h2><p>${esc(h.who||h.note||"")}</p>
+<div class="row"><span class="when">${esc(range(h))}${h.prize?`<b class="np">${esc(h.prize)}</b>`:""}</span><a class="btn" href="${esc(h.u)}" target="_blank" rel="noopener">${n.s[0]<1?t.register:t.details}</a></div></div>`}
 
-function renderUp(){const t=L();
- const r=ALL().filter(h=>h.E>=now).map(h=>({h,s:statusOf(h)})).sort((a,b)=>a.s[0]-b.s[0]||a.h.S-b.h.S);
- $("nUp").textContent=r.length||"";
- $("lede").textContent=t.lede(r.length);
- $("upList").innerHTML=r.length?r.map(({h,s})=>{
-  const multi=fmt(h.S,{dateStyle:"short"})!==fmt(h.E,{dateStyle:"short"});
-  const when=multi?fmt(h.S,{day:"numeric",month:"short"})+" – "+fmt(h.E,{day:"numeric",month:"short"}):"";
-  return `<details class="ev"><summary><div class="dt"><b>${fmt(h.S,{day:"numeric"})}</b><span>${esc(fmt(h.S,{month:"short"}).replace(".",""))}</span></div>
-<div><h3>${esc(h.n)}</h3><div class="sub"><span class="st ${s[1]}">${esc(s[2])}</span>${h.prize?`<span class="prize">${esc(h.prize)}</span>`:""}${when?`<span>${esc(when)}</span>`:""}</div></div>${chev}</summary>
-<div class="more">${h.who?`<p><b>${t.who}:</b> ${esc(h.who)}</p>`:""}${h.note?`<p>${esc(h.note)}</p>`:""}${h.src?`<p>${esc(t.via(h.src))}</p>`:""}<a class="go" href="${esc(h.u)}" target="_blank" rel="noopener">${t.details}</a></div></details>`}).join(""):`<div class="empty">${t.none}</div>`}
+function row(h,s,extra){const t=L();
+ return `<details class="ev"><summary><div class="d"><b>${esc(dm(h.S))}</b>${dm(h.S)!==dm(h.E)?esc(dm(h.E)):""}</div>
+<div class="t"><h3>${esc(h.n)}</h3>${h.th||h.src?`<span>${esc(h.th||h.src)}</span>`:""}</div>
+<span class="chip ${s[1]}">${esc(s[2])}</span><span class="pz">${esc(h.prize||"")}</span>${chev}</summary>
+<div class="more"><span></span><div>${h.note?`<p>${esc(h.note)}</p>`:""}<dl><dt>${t.dates}</dt><dd>${esc(range(h))}</dd>${h.prize?`<dt>${t.prize}</dt><dd>${esc(h.prize)}</dd>`:""}${h.who?`<dt>${t.who}</dt><dd>${esc(h.who)}</dd>`:""}${h.src?`<dt>${t.src}</dt><dd>${esc(h.src)}</dd>`:""}</dl>
+<a class="btn" href="${esc(h.u)}" target="_blank" rel="noopener">${s[0]<1?t.register:t.details}</a></div></div></details>`}
+
+function renderUp(){const t=L(),r=upcoming();
+ $("nUp").textContent=r.length||"";renderHero(r);
+ $("upList").innerHTML=r.length?r.map(({h,s})=>row(h,s)).join(""):`<div class="empty">${t.none}</div>`}
 
 function renderYear(){const t=L();
  const cnt=i=>REC.filter(h=>h.m.includes(i+1)).length;
- if(!month){const cur=+fmt(now,{month:"numeric"})||1;month=cur;for(let k=0;k<12;k++){const m=(cur-1+k)%12;if(cnt(m)){month=m+1;break}}}
- $("months").innerHTML=t.months.map((mn,i)=>`<button type="button" data-m="${i+1}" aria-pressed="${month===i+1}" ${cnt(i)?"":"disabled"}>${mn}<i>${cnt(i)||"·"}</i></button>`).join("");
+ if(!month){const cur=+new Intl.DateTimeFormat("en",{month:"numeric",timeZone:"Asia/Tashkent"}).format(now)||1;month=cur;for(let k=0;k<12;k++){const m=(cur-1+k)%12;if(cnt(m)){month=m+1;break}}}
+ $("months").innerHTML=t.months.map((mn,i)=>`<button type="button" data-m="${i+1}" aria-pressed="${month===i+1}" ${cnt(i)?"":"disabled"}>${mn}<span>${cnt(i)||"0"}</span></button>`).join("");
  const r=REC.filter(h=>h.m.includes(month));
- $("yrList").innerHTML=r.length?r.map(h=>`<details class="ev"><summary><div class="dt"><b>${t.months[month-1]}</b><span>${h.m.length>1?h.m.map(m=>t.months[m-1]).join(" "):""}</span></div>
-<div><h3>${esc(h.n)}</h3><div class="sub">${h.prize?`<span class="prize">${esc(h.prize)}</span>`:""}<span>${esc(h.who)}</span></div></div>${chev}</summary>
-<div class="more"><a class="go" href="${esc(h.u)}" target="_blank" rel="noopener">${t.details}</a></div></details>`).join(""):`<div class="empty">${t.noneM}</div>`}
+ $("yrList").innerHTML=r.length?r.map(h=>`<details class="ev"><summary><div class="d"><b>${t.months[month-1]}</b>${h.m.length>1?esc(h.m.filter(m=>m!==month).map(m=>t.months[m-1]).join(", ")):""}</div>
+<div class="t"><h3>${esc(h.n)}</h3><span>${esc(h.who)}</span></div><span></span><span class="pz">${esc(h.prize)}</span>${chev}</summary>
+<div class="more"><span></span><div><a class="btn ghost" href="${esc(h.u)}" target="_blank" rel="noopener">${t.details}</a></div></div></details>`).join(""):`<div class="empty">${t.noneM}</div>`}
 
 function renderTg(){const t=L(),N=8;
  $("nTg").textContent=POSTS.length||"";
  const r=tgAll?POSTS:POSTS.slice(0,N);
- $("tgList").innerHTML=r.length?r.map(p=>{const d=isDate(p.d)?dt(p.d):null;return `<details class="ev"><summary><div class="dt"><b>${d?fmt(d,{day:"numeric"}):""}</b><span>${d?esc(fmt(d,{month:"short"}).replace(".","")):""}</span></div>
-<div><h3>${esc(p.title)}</h3><div class="sub"><span>@${esc(p.ch)}</span></div></div>${chev}</summary>
-<div class="more"><p>${esc(p.text)}</p><a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">${t.post}</a></div></details>`}).join(""):`<div class="empty">${t.none}</div>`;
+ $("tgList").innerHTML=r.length?r.map(p=>{const d=isDate(p.d)?dt(p.d):null;return `<details class="ev"><summary><div class="d"><b>${d?esc(dm(d)):""}</b></div>
+<div class="t"><h3>${esc(p.title)}</h3><span>@${esc(p.ch)}</span></div><span></span><span></span>${chev}</summary>
+<div class="more"><span></span><div><p>${esc(p.text)}</p><a class="btn ghost" href="${esc(p.u)}" target="_blank" rel="noopener">${t.post}</a></div></div></details>`}).join(""):`<div class="empty">${t.noneTg}</div>`;
  $("tgMore").hidden=tgAll||POSTS.length<=N;$("tgMore").textContent=t.all(POSTS.length)}
 
 function tab(){const id=(location.hash||"#upcoming").slice(1);const ok=["upcoming","yearly","telegram"].includes(id)?id:"upcoming";
@@ -198,13 +261,13 @@ function tab(){const id=(location.hash||"#upcoming").slice(1);const ok=["upcomin
 function renderAll(){const t=L();document.documentElement.lang=st.lang;document.title=t.title;
  document.querySelectorAll("[data-t]").forEach(el=>{const v=t[el.dataset.t];if(typeof v==="string")el.textContent=v});
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===st.lang));
- $("upd").textContent=UPD?t.upd(fmt(new Date(UPD),{dateStyle:"medium"})):"";
+ $("upd").textContent=UPD?t.upd(fmt(new Date(UPD),{dateStyle:"long"})):"";
  renderUp();renderYear();renderTg();tab()}
 
 function loadAuto(d){
  AUTO=(d.events||[]).filter(e=>e&&e.n&&isDate(e.s)&&isDate(e.e)&&/^https:\/\//.test(e.u||"")).filter(e=>!UZ.some(h=>h.u===e.u||same(h.n,e.n)))
   .filter((e,i,a)=>a.findIndex(x=>same(x.n,e.n))===i)
-  .map((e,i)=>({n:String(e.n),S:dt(e.s),E:de(e.e),R:null,prize:"",who:"",note:String(e.note||""),u:e.u,src:String(e.src||""),id:"a"+i}));
+  .map((e,i)=>({n:String(e.n),S:dt(e.s),E:de(e.e),R:null,prize:"",who:"",th:"",note:String(e.note||""),u:e.u,src:String(e.src||""),id:"a"+i}));
  POSTS=(d.posts||[]).filter(p=>p&&/^https:\/\/t\.me\//.test(p.u||""));
  UPD=isDate(String(d.updated||"").slice(0,10))?String(d.updated):"";
 }
