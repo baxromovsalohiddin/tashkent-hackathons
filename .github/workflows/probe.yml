@@ -1,0 +1,20 @@
+name: probe
+on:
+  push:
+    branches: [probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p raw
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+          i=0
+          for u in "https://hackathons.uz/en/" "https://hackathons.uz/en/event/?id=4142" "https://choyxona.tech/en/events/uzbekistan/" "https://choyxona.tech/en/events/uzbekistan/hackathons/" "https://choyxona.tech/en/syvhk636/" "https://t.me/s/startupchoyxona" "https://t.me/s/startupbaseuz" "https://choyxona.tech/en/calendar/2026/12/05/"; do
+            i=$((i+1)); curl -sL -m 30 -A "$UA" "$u" -o raw/$i.html -w "$i %{http_code} %{size_download} $u\n" >> raw/index.txt || echo "$i fail $u" >> raw/index.txt
+          done
+          git config user.name probe; git config user.email probe@users.noreply.github.com
+          git add raw; git commit -m "raw" -q; git push -q origin HEAD:probe-out
