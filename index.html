@@ -4,157 +4,105 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hackathons in Tashkent</title>
+<meta name="description" content="Upcoming hackathons, ideathons and tech competitions in Tashkent, updated every day.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: practical and local, a tool for a builder in Tashkent
-   IDEA: the Uzbek hackathon year as a wall calendar: what is on now, what comes back when
-   PICTURE: a 12-month grid of the recurring Uzbek hackathons, current month lit
-   COLOUR and TYPE: flag blue field, white, ink, green for "open", red hairline and red for "closing"; Outfit + Inter
-   LAYOUT: blue band with headline, figures and the year grid; then now-in-Uzbekistan cards, then online list */
+/* VOICE: calm, practical; one list you can scan in five seconds
+   IDEA: a tear-off desk calendar: each event is a date block with one line beside it
+   PICTURE: the stack of date blocks itself; the next event on top
+   COLOUR and TYPE: flag blue band, white page, ink, green "open", red "closing"; Outfit + Inter
+   LAYOUT: slim blue header, three tabs, one narrow column of rows that open on tap */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#08161d);--ink:light-dark(#0c2430,#e6f3f7);--mute:light-dark(#47606b,#9ab4be);
---blue:light-dark(#0099b5,#0b4253);--bink:light-dark(#ffffff,#e6f3f7);--card:light-dark(#f2f9fb,#0f2530);
---line:light-dark(#d3e5ea,#1d4150);--grn:light-dark(#14872f,#3fcf63);--red:light-dark(#ce1126,#ff5a6b);
---cell:light-dark(rgba(255,255,255,.16),rgba(255,255,255,.05))}
+--bg:light-dark(#ffffff,#08161d);--ink:light-dark(#0c2430,#e6f3f7);--mute:light-dark(#5a707a,#9ab4be);
+--blue:light-dark(#0099b5,#0b4253);--bink:#ffffff;--soft:light-dark(#f2f9fb,#0f2530);
+--line:light-dark(#e1ecef,#1a3a48);--grn:light-dark(#14872f,#3fcf63);--red:light-dark(#ce1126,#ff5a6b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.top{background:var(--blue);color:var(--bink);border-bottom:4px solid var(--red)}
-.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.top h1{font-size:clamp(32px,5vw,52px);font-weight:700}
-.lede{margin:12px 0 0;max-width:62ch;font-size:17px}
-.lang{display:flex;gap:4px;background:rgba(0,0,0,.15);padding:4px;border-radius:12px}
-.lang button{min-height:40px;min-width:44px;border:0;border-radius:9px;background:transparent;color:inherit;font:600 14px Inter,sans-serif;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--bink);color:var(--blue)}
-.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:24px 0 4px}
-.stat b{display:block;font:700 clamp(30px,4vw,44px)/1 Outfit,sans-serif}
-.stat span{font-size:14px}
-.yr{margin-top:22px;background:var(--cell);border-radius:14px;padding:12px}
-.yr h2{font-size:19px;font-weight:600;margin:2px 4px 10px}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
-.m{background:var(--cell);border-radius:10px;padding:8px 6px;min-height:132px;display:flex;flex-direction:column;gap:5px}
-.m.now{background:var(--bink);color:var(--blue)}
-.m b{font:600 14px Outfit,sans-serif}
-.m button{all:unset;cursor:pointer;font-size:12px;line-height:1.25;padding:3px 5px;border-radius:6px;background:rgba(0,0,0,.14);overflow-wrap:anywhere}
-.m.now button{background:light-dark(#e3f4f8,#123744);color:var(--ink)}
-.m button:focus-visible{outline:2px solid var(--red)}
-.hint{font-size:13px;margin:8px 4px 0}
-.sec{border-top:1px solid var(--line)}
-.sec h2,#now h2{font-size:clamp(26px,3vw,34px);font-weight:600}
-.sub{color:var(--mute);margin:8px 0 18px;max-width:70ch}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:20px}
-.card.flash{box-shadow:0 0 0 3px var(--red)}
-.card h3{font-size:19px;font-weight:600}
-.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute)}
-.meta span{white-space:nowrap}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:13px;padding:2px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
-.tag.prize{border-color:var(--grn);color:var(--grn);font-weight:600}
-.st{font:600 14px Outfit,sans-serif}
-.st.open{color:var(--grn)}.st.closing{color:var(--red)}.st.closed{color:var(--mute)}
-.note{font-size:14px;color:var(--mute);margin:0}
-.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
-.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
-.star{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
-.star[aria-pressed=true]{color:var(--red);border-color:var(--red)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:start;font-size:13px;color:var(--mute);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
-td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-td.n{white-space:nowrap}
-tr{scroll-margin-top:20px}
-tr.flash td{background:light-dark(#fde8ea,#3a1218)}
-.ctl{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px;align-items:end}
-label{font-size:13px;color:var(--mute);display:block}
-input,select{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.chip{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.empty{padding:40px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
-.srcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:4px 24px;padding:0;margin:0;list-style:none}
-.srcs li{padding:10px 0;border-bottom:1px solid var(--line)}
-.srcs b{display:block}
-@media(max-width:900px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl .q{grid-column:1/-1}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.card,tr td{transition:box-shadow .6s,background .6s}}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--blue);color:var(--bink);border-bottom:3px solid var(--red);padding:28px 0 0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font:700 clamp(30px,5vw,44px)/1.05 Outfit,sans-serif;margin:0}
+.lede{margin:8px 0 18px;font-size:16px;opacity:.95}
+.lang{display:flex;gap:2px;background:rgba(0,0,0,.16);padding:3px;border-radius:10px;flex:none}
+.lang button{min-height:36px;min-width:40px;border:0;border-radius:8px;background:transparent;color:inherit;font:600 13px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0c2430}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:12px 16px 11px;border-radius:12px 12px 0 0;text-decoration:none;font:600 15px Outfit,sans-serif;color:var(--bink);opacity:.85;white-space:nowrap}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+.tabs b{font-weight:500;opacity:.7;margin-left:4px}
+main{padding:20px 0 40px}
+.panel[hidden]{display:none}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.ev{border-bottom:1px solid var(--line)}
+.ev summary{list-style:none;display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:14px;align-items:center;padding:12px 4px;cursor:pointer;border-radius:10px}
+.ev summary::-webkit-details-marker{display:none}
+.ev summary:hover{background:var(--soft)}
+.ev summary:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.dt{background:var(--soft);border-radius:10px;text-align:center;padding:6px 0;line-height:1}
+.dt b{display:block;font:700 22px Outfit,sans-serif}
+.dt span{font-size:12px;color:var(--mute);text-transform:lowercase}
+.ev h3{font:600 17px/1.25 Outfit,sans-serif;margin:0 0 3px}
+.sub{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 10px}
+.sub span{white-space:nowrap}
+.st{font-weight:600}.st.open{color:var(--grn)}.st.closing{color:var(--red)}.st.closed{color:var(--mute)}
+.prize{color:var(--ink);font-weight:600}
+.chev{width:20px;height:20px;transition:transform .2s;color:var(--mute)}
+.ev[open] .chev{transform:rotate(180deg)}
+.more{padding:0 4px 16px 74px;font-size:15px}
+.more p{margin:0 0 10px;color:var(--mute)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-bottom:16px}
+.months button{min-height:52px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer;font:600 13px Inter,sans-serif;padding:4px 0}
+.months button i{display:block;font-style:normal;font-weight:500;font-size:12px;color:var(--mute)}
+.months button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.months button[aria-pressed=true] i{color:#fff}
+.months button:disabled{opacity:.4;cursor:default}
+.empty{padding:28px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
+.showall{margin-top:14px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;font-size:14px;color:var(--mute)}
+footer p{margin:0 0 6px}
+footer a{color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}.more{padding-left:4px}.ev summary{grid-template-columns:50px minmax(0,1fr) 18px;gap:12px}}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
 </style>
 </head>
 <body>
-<header class="band top">
+<header>
 <div class="wrap">
-<div class="bar">
-<h1 data-t="title">Hackathons in Tashkent</h1>
-<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button></div>
-</div>
-<p class="lede" data-t="lede">What is on in Tashkent now, and the hackathons that come back to the city every year so you can plan ahead.</p>
-<div class="stats" id="stats"></div>
-<div class="yr">
-<h2 data-t="year">The Tashkent hackathon year</h2>
-<div class="grid" id="grid"></div>
-<p class="hint" data-t="hint">Based on when each event ran in 2026. Tap a name to see details.</p>
-</div>
+<div class="bar"><h1 data-t="title">Hackathons in Tashkent</h1>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button></div></div>
+<p class="lede" id="lede"></p>
+<nav class="tabs" aria-label="Sections"><a href="#upcoming" data-tab="upcoming"><span data-t="tUp">Upcoming</span><b id="nUp"></b></a><a href="#yearly" data-tab="yearly"><span data-t="tYear">Every year</span></a><a href="#telegram" data-tab="telegram"><span data-t="tTg">From Telegram</span><b id="nTg"></b></a></nav>
 </div>
 </header>
 
-<section class="band" id="now">
-<div class="wrap">
-<h2 data-t="nowH">In Tashkent this month and next</h2>
-<p class="sub" data-t="nowS">Some December events closed registration in November. Check each link for the latest.</p>
-<div class="list" id="uzList"></div>
-</div>
-</section>
+<main class="wrap">
+<section class="panel" id="p-upcoming"><p class="hint" data-t="hUp">Tap an event for details. Open registrations come first.</p><div id="upList"></div></section>
+<section class="panel" id="p-yearly" hidden><p class="hint" data-t="hYear">Hackathons that ran in Tashkent in 2026 and usually come back. Pick a month.</p><div class="months" id="months"></div><div id="yrList"></div></section>
+<section class="panel" id="p-telegram" hidden><p class="hint" data-t="hTg">Recent posts about hackathons in Tashkent from Uzbek startup channels, collected automatically.</p><div id="tgList"></div><button class="showall" id="tgMore" type="button" hidden></button></section>
+</main>
 
-<section class="band sec" id="tg" hidden>
-<div class="wrap">
-<h2 data-t="tgH">Fresh from Telegram</h2>
-<p class="sub" data-t="tgS">Recent posts about hackathons and competitions from Uzbek startup channels, picked up automatically. Open the post for dates and registration.</p>
-<div class="list" id="tgList"></div>
-</div>
-</section>
-
-<section class="band sec" id="yearly">
-<div class="wrap">
-<h2 data-t="recH">Every year in Tashkent</h2>
-<p class="sub" data-t="recS">These ran in 2026 and are likely to return in 2027. Registration usually opens 3 to 6 weeks before.</p>
-<table class="stack" id="rec"><thead><tr><th data-t="cMonth">When</th><th data-t="cName">Hackathon</th><th data-t="cCity">City</th><th data-t="cPrize">2026 prize</th><th data-t="cWho">Who</th><th></th></tr></thead><tbody></tbody></table>
-</div>
-</section>
-
-<section class="band sec">
-<div class="wrap">
-<h2 data-t="srcH">Where new hackathons appear first</h2>
-<p class="sub"><span data-t="srcS">New events are fetched automatically every day.</span> <span id="upd"></span></p>
-<ul class="srcs">
-<li><a href="https://hackathons.uz/en/"><b>hackathons.uz</b></a><span class="note">Calendar of tech events in Uzbekistan</span></li>
-<li><a href="https://choyxona.tech/en/events/"><b>Startup Choyxona</b></a><span class="note">Central Asia events calendar, updated daily. Telegram: <a href="https://t.me/startupchoyxona">@startupchoyxona</a></span></li>
-<li><a href="https://t.me/startupbaseuz"><b>@startupbaseuz</b></a><span class="note">Telegram: IT Park startup news and calls</span></li>
-<li><a href="https://www.it-park.uz/en/itpark/news"><b>IT Park Uzbekistan</b></a><span class="note">National and regional hackathons</span></li>
-<li><a href="https://ai-hackathon.uz/"><b>ai-hackathon.uz</b></a><span class="note">National AI Hackathon stages</span></li>
-<li><a href="https://eventflow.uz/en/"><b>eventflow.uz</b></a><span class="note">Registration for many local events</span></li>
-<li><a href="https://gdg.community.dev/gdg-tashkent/"><b>GDG Tashkent</b></a><span class="note">Build with AI hackathons</span></li>
-</ul>
-</div>
-</section>
+<footer><div class="wrap">
+<p id="upd"></p>
+<p><span data-t="srcs">Sources:</span> <a href="https://hackathons.uz/en/">hackathons.uz</a> · <a href="https://choyxona.tech/en/events/">Startup Choyxona</a> · <a href="https://t.me/startupbaseuz">@startupbaseuz</a> · <a href="https://www.it-park.uz/en/itpark/news">IT Park</a> · <a href="https://ai-hackathon.uz/">ai-hackathon.uz</a> · <a href="https://eventflow.uz/en/">eventflow.uz</a></p>
+<p><a href="https://github.com/baxromovsalohiddin/tashkent-hackathons">GitHub</a></p>
+</div></footer>
 
 <script>
 {
 const DAY=864e5,now=new Date();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const T={
-en:{title:"Hackathons in Tashkent",lede:"What is on in Tashkent now, and the hackathons that come back to the city every year so you can plan ahead.",year:"The Tashkent hackathon year",hint:"Based on when each event ran in 2026. Tap a name to see details.",nowH:"In Tashkent this month and next",nowS:"Some December events closed registration in November. Check each link for the latest.",recH:"Every year in Tashkent",recS:"These ran in 2026 and are likely to return in 2027. Registration usually opens 3 to 6 weeks before.",cMonth:"When",cName:"Hackathon",cCity:"City",cPrize:"2026 prize",cWho:"Who",onH:"Online, open from Uzbekistan",onS:"Worldwide online hackathons with no country limit listed. Check each event's rules for prize eligibility.",search:"Search",theme:"Theme",allT:"All themes",sort:"Sort",sEnd:"Deadline soonest",sName:"Name A–Z",soon:"Ends this week",saved:"Saved ★",srcH:"Where new hackathons appear first",srcS:"New events are fetched automatically every day.",tgH:"Fresh from Telegram",tgS:"Recent posts about hackathons and competitions from Uzbek startup channels, picked up automatically. Open the post for dates and registration.",found:s=>"Found on "+s,upd:d=>"Last update: "+d+".",post:"Open post",ph:"Name or theme, e.g. AI",allC:"All of Uzbekistan",tash:"In Tashkent",noneC:"Nothing in Tashkent in this list right now.",st1:"in Tashkent now or next",st2:"held every year",st3:"online, open to you",open:"Registration open",closing:"Registration closes today",closed:"Registration closed",live:"Happening now",details:"Details",left:d=>d<=0?"Ends today":d+" days left",starts:d=>"Starts in "+d+" days",ended:"Ended",n:n=>n+(n===1?" hackathon":" hackathons"),none:"Nothing matches. Clear the search or a filter.",online:"Online",months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]},
-uz:{title:"Toshkentdagi xakatonlar",lede:"Toshkentda hozir nima bo'layapti va shaharda har yili qaytadigan xakatonlar, oldindan rejalashtirish uchun.",year:"Toshkentda xakatonlar yili",hint:"2026-yildagi sanalar asosida. Batafsil ko'rish uchun nomni bosing.",nowH:"Toshkentda shu oy va keyingi oy",nowS:"Ba'zi dekabr tadbirlarida ro'yxatdan o'tish noyabrda yopilgan. Eng so'nggi ma'lumot uchun havolani tekshiring.",recH:"Toshkentda har yili",recS:"Bular 2026-yilda o'tkazildi va 2027-yilda qaytishi kutilmoqda. Ro'yxatdan o'tish odatda 3–6 hafta oldin ochiladi.",cMonth:"Qachon",cName:"Xakaton",cCity:"Shahar",cPrize:"2026 mukofoti",cWho:"Kimlar uchun",onH:"Onlayn, O'zbekistondan ochiq",onS:"Mamlakat cheklovi ko'rsatilmagan onlayn xakatonlar. Mukofot shartlarini har bir tadbir qoidalarida tekshiring.",search:"Qidirish",theme:"Mavzu",allT:"Barcha mavzular",sort:"Saralash",sEnd:"Muddati yaqinroq",sName:"Nomi A–Z",soon:"Shu hafta tugaydi",saved:"Saqlanganlar ★",srcH:"Yangi xakatonlar birinchi qayerda chiqadi",srcS:"Yangi tadbirlar har kuni avtomatik yig'iladi.",tgH:"Telegramdan yangiliklar",tgS:"O'zbek startap kanallaridagi xakaton va tanlovlar haqidagi so'nggi postlar, avtomatik yig'ilgan. Sana va ro'yxatdan o'tish uchun postni oching.",found:s=>s+" saytidan topildi",upd:d=>"Oxirgi yangilanish: "+d+".",post:"Postni ochish",ph:"Nomi yoki mavzu, masalan AI",allC:"Butun O'zbekiston",tash:"Toshkentda",noneC:"Hozircha bu ro'yxatda Toshkentda tadbir yo'q.",st1:"Toshkentda hozir yoki tez orada",st2:"har yili o'tkaziladi",st3:"onlayn, siz uchun ochiq",open:"Ro'yxat ochiq",closing:"Ro'yxat bugun yopiladi",closed:"Ro'yxat yopilgan",live:"Hozir bo'lyapti",details:"Batafsil",left:d=>d<=0?"Bugun tugaydi":d+" kun qoldi",starts:d=>d+" kundan keyin boshlanadi",ended:"Tugagan",n:n=>n+" ta xakaton",none:"Hech narsa topilmadi. Qidiruv yoki filtrni tozalang.",online:"Onlayn",months:["Yan","Fev","Mar","Apr","May","Iyn","Iyl","Avg","Sen","Okt","Noy","Dek"]},
-ru:{title:"Хакатоны в Ташкенте",lede:"Что проходит в Ташкенте сейчас и какие хакатоны возвращаются в город каждый год, чтобы планировать заранее.",year:"Год хакатонов в Ташкенте",hint:"По датам 2026 года. Нажмите на название, чтобы увидеть детали.",nowH:"В Ташкенте в этом и следующем месяце",nowS:"У некоторых декабрьских событий регистрация закрылась в ноябре. Проверяйте актуальность по ссылке.",recH:"Каждый год в Ташкенте",recS:"Эти хакатоны прошли в 2026 году и, скорее всего, вернутся в 2027. Регистрация обычно открывается за 3–6 недель.",cMonth:"Когда",cName:"Хакатон",cCity:"Город",cPrize:"Призы 2026",cWho:"Для кого",onH:"Онлайн, открыто из Узбекистана",onS:"Онлайн-хакатоны без указанных ограничений по стране. Условия получения призов смотрите в правилах.",search:"Поиск",theme:"Тема",allT:"Все темы",sort:"Сортировка",sEnd:"Ближайший дедлайн",sName:"Название А–Я",soon:"Заканчивается на этой неделе",saved:"Сохранённые ★",srcH:"Где новые хакатоны появляются первыми",srcS:"Новые события собираются автоматически каждый день.",tgH:"Свежее из Telegram",tgS:"Последние посты о хакатонах и конкурсах из узбекских стартап-каналов, собранные автоматически. Даты и регистрация в самом посте.",found:s=>"Найдено на "+s,upd:d=>"Обновлено: "+d+".",post:"Открыть пост",ph:"Название или тема, например AI",allC:"Весь Узбекистан",tash:"В Ташкенте",noneC:"Сейчас в этом списке нет событий в Ташкенте.",st1:"в Ташкенте сейчас или скоро",st2:"проходят каждый год",st3:"онлайн, открыты для вас",open:"Регистрация открыта",closing:"Регистрация закрывается сегодня",closed:"Регистрация закрыта",live:"Идёт сейчас",details:"Подробнее",left:d=>d<=0?"Заканчивается сегодня":"Осталось дней: "+d,starts:d=>"Начало через "+d+" дн.",ended:"Завершён",n:n=>"Хакатонов: "+n,none:"Ничего не найдено. Очистите поиск или фильтр.",online:"Онлайн",months:["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"]}};
 const dt=s=>new Date(s+"T00:00:00+05:00"),de=s=>new Date(s+"T23:59:59+05:00");
+const T={
+en:{title:"Hackathons in Tashkent",lede:n=>n?`${n} coming up. Updated every day.`:"Updated every day.",tUp:"Upcoming",tYear:"Every year",tTg:"From Telegram",hUp:"Tap an event for details. Open registrations come first.",hYear:"Hackathons that ran in Tashkent in 2026 and usually come back. Pick a month.",hTg:"Recent posts about hackathons in Tashkent from Uzbek startup channels, collected automatically.",srcs:"Sources:",open:"Registration open",closing:"Closes today",closed:"Registration closed",live:"On now",starts:d=>d<=1?"Starts tomorrow":"In "+d+" days",ended:"Ended",details:"Details and registration",post:"Open post",via:s=>"via "+s,none:"Nothing in this list right now.",noneM:"Nothing usually happens this month.",all:n=>"Show all "+n,upd:d=>"Last checked "+d+".",prize:"Prize",who:"Who",months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],ev:n=>n+(n===1?" event":" events")},
+uz:{title:"Toshkentdagi xakatonlar",lede:n=>n?`${n} ta tadbir yaqinda. Har kuni yangilanadi.`:"Har kuni yangilanadi.",tUp:"Yaqinda",tYear:"Har yili",tTg:"Telegramdan",hUp:"Batafsil uchun tadbirni bosing. Ro'yxat ochiqlari birinchi.",hYear:"2026-yilda Toshkentda o'tgan va odatda qaytadigan xakatonlar. Oyni tanlang.",hTg:"O'zbek startap kanallaridagi Toshkent xakatonlari haqidagi so'nggi postlar, avtomatik yig'ilgan.",srcs:"Manbalar:",open:"Ro'yxat ochiq",closing:"Bugun yopiladi",closed:"Ro'yxat yopilgan",live:"Hozir bo'lyapti",starts:d=>d<=1?"Ertaga boshlanadi":d+" kundan keyin",ended:"Tugagan",details:"Batafsil va ro'yxatdan o'tish",post:"Postni ochish",via:s=>s+" orqali",none:"Hozircha bu ro'yxat bo'sh.",noneM:"Bu oyda odatda tadbir bo'lmaydi.",all:n=>"Hammasini ko'rsatish ("+n+")",upd:d=>"Oxirgi tekshiruv: "+d+".",prize:"Mukofot",who:"Kimlar uchun",months:["Yan","Fev","Mar","Apr","May","Iyn","Iyl","Avg","Sen","Okt","Noy","Dek"],ev:n=>n+" ta tadbir"},
+ru:{title:"Хакатоны в Ташкенте",lede:n=>n?`Скоро: ${n}. Обновляется каждый день.`:"Обновляется каждый день.",tUp:"Скоро",tYear:"Каждый год",tTg:"Из Telegram",hUp:"Нажмите на событие, чтобы увидеть детали. Сначала открытые регистрации.",hYear:"Хакатоны, которые прошли в Ташкенте в 2026 году и обычно возвращаются. Выберите месяц.",hTg:"Свежие посты о хакатонах в Ташкенте из узбекских стартап-каналов, собранные автоматически.",srcs:"Источники:",open:"Регистрация открыта",closing:"Закрывается сегодня",closed:"Регистрация закрыта",live:"Идёт сейчас",starts:d=>d<=1?"Начнётся завтра":"Через "+d+" дн.",ended:"Завершён",details:"Подробнее и регистрация",post:"Открыть пост",via:s=>"через "+s,none:"Сейчас здесь пусто.",noneM:"В этом месяце обычно ничего нет.",all:n=>"Показать все ("+n+")",upd:d=>"Последняя проверка: "+d+".",prize:"Приз",who:"Для кого",months:["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"],ev:n=>"Событий: "+n}};
 
-// In Uzbekistan now/next. reg = registration deadline (Tashkent date), "" if not published
 const UZ=[
 {n:"Competition & Consumer Protection AI Challenge 2026",s:"2026-12-02",e:"2026-12-04",city:"Tashkent",prize:"150M UZS",th:"AI, govtech",reg:"2026-11-21",who:"Open teams",u:"https://hackaton.fairtech.uz/",note:"48-hour build with mentors. 70M UZS for 1st place, plus job offers from partners."},
 {n:"National AI Hackathon 2026: Grand Final",s:"2026-12-01",e:"2026-12-20",city:"Tashkent",prize:"Prizes + investment",th:"AI: health, cybersecurity, education",reg:"2026-06-22",who:"Regional stage winners",u:"https://ai-hackathon.uz/",note:"Exact December dates not yet published. Run by IT Park."},
@@ -168,8 +116,6 @@ const UZ=[
 {n:"Huawei ICT Competition: Uzbekistan national final",s:"2026-12-15",e:"2026-12-15",city:"Online",prize:"Trip to regional final",th:"Network, cloud, AI",reg:"2026-10-31",who:"University students in Uzbekistan",u:"https://e.huawei.com/en/talent/#/ict-academy/ict-competition/regional-competition",note:"Winners go to the Middle East & Central Asia final in March 2027."},
 {n:"Land of Startups (new international competition)",s:"2027-04-01",e:"2027-04-30",city:"Tashkent",prize:"$5M pool",th:"AI, fintech, gamedev, B2B",reg:"",who:"Startups, including from abroad",u:"https://www.spot.uz/en/2026/11/09/land-of-startups",note:"First edition starts April 2027. Application dates not yet announced."}
 ].filter(h=>h.city.includes("Tashkent")).map((h,i)=>({...h,id:"u"+i,S:dt(h.s),E:de(h.e),R:h.reg?de(h.reg):null}));
-
-// Recurring yearly. m = months it ran in 2026
 const REC=[
 {n:"ActInSpace Uzbekistan",m:[1,2],city:"Tashkent",prize:"",who:"Students",u:"https://actinspace.org/"},
 {n:"National AI Hackathon (Tashkent stage + final)",m:[11,12],city:"Tashkent (city stage + national final)",prize:"Prizes + investment",who:"Anyone, teams",u:"https://ai-hackathon.uz/"},
@@ -194,69 +140,82 @@ const REC=[
 {n:"Competition & Consumer Protection AI Challenge",m:[12],city:"Tashkent",prize:"150M UZS",who:"Teams",u:"https://hackaton.fairtech.uz/"}
 ].filter(h=>h.city.includes("Tashkent")).map((h,i)=>({...h,id:"r"+i}));
 
-
-let st={city:"",lang:"en",q:"",theme:"",sort:"end",soon:false,fav:false},favs=new Set();
-try{st=Object.assign(st,JSON.parse(localStorage.getItem("hfu-st")||"{}"));favs=new Set(JSON.parse(localStorage.getItem("hfu-fav")||"[]"))}catch(e){}
-const save=()=>{try{localStorage.setItem("hfu-st",JSON.stringify(st));localStorage.setItem("hfu-fav",JSON.stringify([...favs]))}catch(e){}};
+let AUTO=[],POSTS=[],UPD="",tgAll=false,month=0;
+let st={lang:"en"};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem("hfu-st")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("hfu-st",JSON.stringify({lang:st.lang}))}catch(e){}};
 const L=()=>T[st.lang]||T.en;
-const fd=d=>{try{return new Intl.DateTimeFormat(st.lang==="ru"?"ru-RU":st.lang==="uz"?"uz-Latn-UZ":"en-GB",{day:"numeric",month:"short",timeZone:"Asia/Tashkent"}).format(d)}catch(e){return d.toISOString().slice(0,10)}};
-const range=(a,b)=>fd(a)===fd(b)?fd(a):fd(a)+" – "+fd(b);
-const inCity=h=>true;
+const loc=()=>st.lang==="ru"?"ru-RU":st.lang==="uz"?"uz-Latn-UZ":"en-GB";
+const fmt=(d,o)=>{try{return new Intl.DateTimeFormat(loc(),{timeZone:"Asia/Tashkent",...o}).format(d)}catch(e){return d.toISOString().slice(0,10)}};
 const days=d=>Math.ceil((d-now)/DAY);
-const flash=el=>{if(!el)return;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)};
-
-function statusOf(h){const t=L();
- if(h.E<now)return["closed",t.ended];
- if(h.R&&h.R>=now)return days(h.R)<=1?["closing",t.closing]:["open",t.open];
- if(h.S<=now)return["open",t.live];
- if(h.R)return["closed",t.closed];
- return["open",t.starts(days(h.S))]}
-
-let AUTO=[],POSTS=[],UPD="";
 const STOP=new Set(["the","and","for","with","from","tashkent","toshkent","ташкент","ташкенте","by","in","of","2026","2027"]);
 const wds=s=>new Set(s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2&&!STOP.has(w)));
 const same=(a,b)=>{const A=wds(a),B=wds(b);if(!A.size||!B.size)return false;let n=0;A.forEach(w=>{if(B.has(w))n++});return n/Math.min(A.size,B.size)>=0.7};
 const ALL=()=>UZ.concat(AUTO);
-function loadAuto(d){
+const isDate=s=>/^\d{4}-\d\d-\d\d$/.test(s||"");
 
- AUTO=(d.events||[]).filter(e=>e&&e.n&&e.s&&e.e&&/^\d{4}-\d\d-\d\d$/.test(e.s)&&/^\d{4}-\d\d-\d\d$/.test(e.e)&&/^https:\/\//.test(e.u||"")).filter(e=>!UZ.some(h=>h.u===e.u||same(h.n,e.n))).map((e,i)=>({n:String(e.n),S:dt(e.s),E:de(e.e),R:null,city:"Tashkent",prize:"",th:"",who:"",note:String(e.note||""),u:e.u,src:String(e.src||""),id:"a"+i}));
- POSTS=(d.posts||[]).filter(p=>p&&/^https:\/\/t\.me\//.test(p.u||""));
- UPD=String(d.updated||"").slice(0,10);
-}
-function renderTG(){const t=L();
- $("tg").hidden=!POSTS.length;
- $("tgList").innerHTML=POSTS.map(p=>`<article class="card"><h3>${esc(p.title)}</h3><div class="meta"><span>@${esc(p.ch)}</span><span>${esc(p.d)}</span></div><p class="note">${esc(p.text)}</p><div class="foot"><span></span><a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">${t.post}</a></div></article>`).join("");
- $("upd").textContent=UPD?t.upd(UPD):"";
-}
-function renderUZ(){const t=L();
- $("uzList").innerHTML=ALL().filter(h=>h.E>=now&&inCity(h)).sort((a,b)=>a.S-b.S).map(h=>{const[c,lab]=statusOf(h);return `<article class="card" id="c-${h.id}">
-<h3>${esc(h.n)}</h3>
-<div class="meta"><span>${range(h.S,h.E)}</span><span>${esc(h.city==="Online"?t.online:h.city)}</span></div>
-<div class="tags">${h.prize?`<span class="tag prize">${esc(h.prize)}</span>`:""}${h.th?`<span class="tag">${esc(h.th)}</span>`:""}${h.src?`<span class="tag">${esc(t.found(h.src))}</span>`:""}</div>
-<p class="note">${h.who?esc(h.who)+". ":""}${esc(h.note)}</p>
-<div class="foot"><span class="st ${c}">${esc(lab)}</span><a class="go" href="${esc(h.u)}" target="_blank" rel="noopener">${t.details}</a></div></article>`}).join("")||`<div class="empty">${t.noneC}</div>`}
+function statusOf(h){const t=L();
+ if(h.E<now)return[3,"closed",t.ended];
+ if(h.R&&h.R>=now)return days(h.R)<=1?[0,"closing",t.closing]:[0,"open",t.open];
+ if(h.S<=now)return[1,"open",t.live];
+ if(h.R)return[2,"closed",t.closed];
+ return[1,"open",t.starts(days(h.S))]}
 
-function renderRec(){const t=L();
- $("rec").tBodies[0].innerHTML=REC.filter(inCity).map(h=>`<tr id="c-${h.id}"><td class="n">${h.m.map(m=>t.months[m-1]).join(", ")}</td><td><b>${esc(h.n)}</b></td><td>${esc(h.city)}</td><td class="n">${esc(h.prize)}</td><td>${esc(h.who)}</td><td><a href="${esc(h.u)}" target="_blank" rel="noopener">${t.details}</a></td></tr>`).join("");
- const cur=+new Intl.DateTimeFormat("en",{month:"numeric",timeZone:"Asia/Tashkent"}).format(now);
- $("grid").innerHTML=t.months.map((mn,i)=>`<div class="m ${i+1===cur?"now":""}"><b>${mn}</b>${REC.filter(h=>h.m.includes(i+1)&&inCity(h)).map(h=>`<button type="button" data-j="${h.id}">${esc(h.n.replace(/\s*\(.*\)/,"").replace(/:.*$/,""))}</button>`).join("")}</div>`).join("")}
+const chev='<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+function renderUp(){const t=L();
+ const r=ALL().filter(h=>h.E>=now).map(h=>({h,s:statusOf(h)})).sort((a,b)=>a.s[0]-b.s[0]||a.h.S-b.h.S);
+ $("nUp").textContent=r.length||"";
+ $("lede").textContent=t.lede(r.length);
+ $("upList").innerHTML=r.length?r.map(({h,s})=>{
+  const multi=fmt(h.S,{dateStyle:"short"})!==fmt(h.E,{dateStyle:"short"});
+  const when=multi?fmt(h.S,{day:"numeric",month:"short"})+" – "+fmt(h.E,{day:"numeric",month:"short"}):"";
+  return `<details class="ev"><summary><div class="dt"><b>${fmt(h.S,{day:"numeric"})}</b><span>${esc(fmt(h.S,{month:"short"}).replace(".",""))}</span></div>
+<div><h3>${esc(h.n)}</h3><div class="sub"><span class="st ${s[1]}">${esc(s[2])}</span>${h.prize?`<span class="prize">${esc(h.prize)}</span>`:""}${when?`<span>${esc(when)}</span>`:""}</div></div>${chev}</summary>
+<div class="more">${h.who?`<p><b>${t.who}:</b> ${esc(h.who)}</p>`:""}${h.note?`<p>${esc(h.note)}</p>`:""}${h.src?`<p>${esc(t.via(h.src))}</p>`:""}<a class="go" href="${esc(h.u)}" target="_blank" rel="noopener">${t.details}</a></div></details>`}).join(""):`<div class="empty">${t.none}</div>`}
 
-function renderAll(){const t=L();document.documentElement.lang=st.lang;
+function renderYear(){const t=L();
+ const cnt=i=>REC.filter(h=>h.m.includes(i+1)).length;
+ if(!month){const cur=+fmt(now,{month:"numeric"})||1;month=cur;for(let k=0;k<12;k++){const m=(cur-1+k)%12;if(cnt(m)){month=m+1;break}}}
+ $("months").innerHTML=t.months.map((mn,i)=>`<button type="button" data-m="${i+1}" aria-pressed="${month===i+1}" ${cnt(i)?"":"disabled"}>${mn}<i>${cnt(i)||"·"}</i></button>`).join("");
+ const r=REC.filter(h=>h.m.includes(month));
+ $("yrList").innerHTML=r.length?r.map(h=>`<details class="ev"><summary><div class="dt"><b>${t.months[month-1]}</b><span>${h.m.length>1?h.m.map(m=>t.months[m-1]).join(" "):""}</span></div>
+<div><h3>${esc(h.n)}</h3><div class="sub">${h.prize?`<span class="prize">${esc(h.prize)}</span>`:""}<span>${esc(h.who)}</span></div></div>${chev}</summary>
+<div class="more"><a class="go" href="${esc(h.u)}" target="_blank" rel="noopener">${t.details}</a></div></details>`).join(""):`<div class="empty">${t.noneM}</div>`}
+
+function renderTg(){const t=L(),N=8;
+ $("nTg").textContent=POSTS.length||"";
+ const r=tgAll?POSTS:POSTS.slice(0,N);
+ $("tgList").innerHTML=r.length?r.map(p=>{const d=isDate(p.d)?dt(p.d):null;return `<details class="ev"><summary><div class="dt"><b>${d?fmt(d,{day:"numeric"}):""}</b><span>${d?esc(fmt(d,{month:"short"}).replace(".","")):""}</span></div>
+<div><h3>${esc(p.title)}</h3><div class="sub"><span>@${esc(p.ch)}</span></div></div>${chev}</summary>
+<div class="more"><p>${esc(p.text)}</p><a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">${t.post}</a></div></details>`}).join(""):`<div class="empty">${t.none}</div>`;
+ $("tgMore").hidden=tgAll||POSTS.length<=N;$("tgMore").textContent=t.all(POSTS.length)}
+
+function tab(){const id=(location.hash||"#upcoming").slice(1);const ok=["upcoming","yearly","telegram"].includes(id)?id:"upcoming";
+ document.querySelectorAll("[data-tab]").forEach(a=>a.dataset.tab===ok?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!=="p-"+ok)}
+
+function renderAll(){const t=L();document.documentElement.lang=st.lang;document.title=t.title;
  document.querySelectorAll("[data-t]").forEach(el=>{const v=t[el.dataset.t];if(typeof v==="string")el.textContent=v});
- document.title=t.title;
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===st.lang));
- const nUZ=ALL().filter(h=>h.E>=now).length;
- $("stats").innerHTML=[[nUZ,t.st1],[REC.length,t.st2]].map(s=>`<div class="stat"><b>${s[0]}</b><span>${esc(s[1])}</span></div>`).join("");
- document.querySelectorAll("#rec td[data-l]").forEach(c=>c.removeAttribute("data-l"));
- renderUZ();renderRec();renderTG()}
+ $("upd").textContent=UPD?t.upd(fmt(new Date(UPD),{dateStyle:"medium"})):"";
+ renderUp();renderYear();renderTg();tab()}
 
-document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(b){st.lang=b.dataset.l;renderAll();save()}});
-$("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(b)flash($("c-"+b.dataset.j))});
+function loadAuto(d){
+ AUTO=(d.events||[]).filter(e=>e&&e.n&&isDate(e.s)&&isDate(e.e)&&/^https:\/\//.test(e.u||"")).filter(e=>!UZ.some(h=>h.u===e.u||same(h.n,e.n)))
+  .filter((e,i,a)=>a.findIndex(x=>same(x.n,e.n))===i)
+  .map((e,i)=>({n:String(e.n),S:dt(e.s),E:de(e.e),R:null,prize:"",who:"",note:String(e.note||""),u:e.u,src:String(e.src||""),id:"a"+i}));
+ POSTS=(d.posts||[]).filter(p=>p&&/^https:\/\/t\.me\//.test(p.u||""));
+ UPD=isDate(String(d.updated||"").slice(0,10))?String(d.updated):"";
+}
+
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(b){st.lang=b.dataset.l;save();renderAll()}});
+$("months").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(b&&!b.disabled){month=+b.dataset.m;renderYear()}});
+$("tgMore").addEventListener("click",()=>{tgAll=true;renderTg()});
+addEventListener("hashchange",tab);
 renderAll();
 fetch("events.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){loadAuto(d);renderAll()}}).catch(()=>{});
 }
 </script>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </body>
 </html>

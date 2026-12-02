@@ -33,7 +33,7 @@ OTHER_CITY = re.compile(
     r"almaty|алматы|astana|астана|bishkek|бишкек|karaganda|караганд|dushanbe|душанбе|moscow|москв",
     re.I,
 )
-TG_CHANNELS = ["startupchoyxona", "startup_choyxona", "startupbaseuz", "hackathoncy"]
+TG_CHANNELS = ["startupchoyxona", "startup_choyxona", "startupbaseuz"]
 
 
 def get(url):
@@ -171,7 +171,7 @@ def telegram():
                 continue
             if dt < cutoff or not HACK.search(t):
                 continue
-            if OTHER_CITY.search(t) and not TASHKENT.search(t):
+            if not TASHKENT.search(t):
                 continue
             first = t.split("\n", 1)[0]
             posts.append({

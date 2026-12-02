@@ -11,7 +11,7 @@ A GitHub Actions job (`.github/workflows/update.yml`) runs every day at 06:00 Ta
 1. Runs `scripts/fetch_events.py`, which reads:
    - **hackathons.uz**: open and upcoming events (dates from each event page), kept if they mention Tashkent
    - **choyxona.tech** (Startup Choyxona): Uzbekistan events whose names look like hackathons, ideathons, CTFs or competitions and are in Tashkent
-   - **Telegram** public previews of @startupchoyxona, @startup_choyxona, @startupbaseuz and @hackathoncy: posts from the last 45 days that mention a hackathon or competition and no other city
+   - **Telegram** public previews of @startupchoyxona, @startup_choyxona and @startupbaseuz: posts from the last 45 days that mention a hackathon or competition and Tashkent
 2. Writes `events.json` and commits it if anything changed.
 3. Publishes `main` to the `gh-pages` branch, which GitHub Pages serves.
 
