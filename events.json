@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:47+05:00",
+ "updated": "2026-12-06T13:33+05:00",
  "events": [
   {
    "n": "National AI Hackathon 2026 - Grand Final (Tashkent)",
@@ -10,17 +10,6 @@
    "src": "hackathons.uz",
    "srcUrl": "https://hackathons.uz/en/event/?id=994",
    "note": "Nationwide grand final of the National AI Hackathon, bringing the best teams from all regional stages to Tashkent. Tracks: healthcare, cybersecurity, education, entrepreneurship; winners receive prizes and investment opp…",
-   "status": "Happening Now"
-  },
-  {
-   "n": "SHE UNITES 2026 — Inter-University Women's Hackathon",
-   "s": "2026-12-04",
-   "e": "2026-12-05",
-   "city": "Tashkent",
-   "u": "https://t.me/isftash/4290",
-   "src": "hackathons.uz",
-   "srcUrl": "https://hackathons.uz/en/event/?id=4167",
-   "note": "A two-day inter-university hackathon for female students, held at Founder Hub in Tashkent. ISFT Institute, together with Bucheon University in Tashkent and AICA, brings together 100 participants from six universities: Bu…",
    "status": "Happening Now"
   },
   {
@@ -35,39 +24,6 @@
    "status": "Happening Now"
   },
   {
-   "n": "National Founder Cup Ташкенте международный конкурс стартапов онлайн-инкубацией AI Startify питчингом Demo Day",
-   "s": "2026-12-05",
-   "e": "2026-12-05",
-   "city": "Tashkent",
-   "u": "https://choyxona.tech/en/hgc11w8r/",
-   "src": "Startup Choyxona",
-   "srcUrl": "https://choyxona.tech/en/hgc11w8r/",
-   "note": "",
-   "status": ""
-  },
-  {
-   "n": "AI Ideathon Alliance School 21 Ташкенте",
-   "s": "2026-12-05",
-   "e": "2026-12-06",
-   "city": "Tashkent",
-   "u": "https://choyxona.tech/en/syvhk636/",
-   "src": "Startup Choyxona",
-   "srcUrl": "https://choyxona.tech/en/syvhk636/",
-   "note": "",
-   "status": ""
-  },
-  {
-   "n": "SHE UNITES 2026 — межуниверситетский женский хакатон в Ташкенте",
-   "s": "2026-12-05",
-   "e": "2026-12-05",
-   "city": "Tashkent",
-   "u": "https://choyxona.tech/en/v2i8eux7/",
-   "src": "Startup Choyxona",
-   "srcUrl": "https://choyxona.tech/en/v2i8eux7/",
-   "note": "",
-   "status": ""
-  },
-  {
    "n": "Uzum Future Makers — Ideathon & Vibecoding Day",
    "s": "2026-12-06",
    "e": "2026-12-06",
@@ -76,7 +32,18 @@
    "src": "hackathons.uz",
    "srcUrl": "https://hackathons.uz/en/event/?id=4142",
    "note": "Uzum Future Makers is a one-day competition for students of Tashkent universities, run by Uzum, Uzbekistan's largest tech ecosystem. Teams go from a raw problem statement to a working digital prototype between 09:30 and …",
-   "status": "Registration Opened"
+   "status": "Happening Now"
+  },
+  {
+   "n": "AI Ideathon Alliance School 21 Ташкенте",
+   "s": "2026-12-06",
+   "e": "2026-12-06",
+   "city": "Tashkent",
+   "u": "https://choyxona.tech/en/syvhk636/",
+   "src": "Startup Choyxona",
+   "srcUrl": "https://choyxona.tech/en/syvhk636/",
+   "note": "",
+   "status": ""
   },
   {
    "n": "International Junior Cybersecurity Olympiad (IJCO) 2026 — Global Finals, Tashkent",
