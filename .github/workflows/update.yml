@@ -1,7 +1,8 @@
 name: Update events and deploy
 on:
   schedule:
-    - cron: "0 1 * * *"   # every day 06:00 Tashkent
+    - cron: "0 1 * * *"   # 06:00 Tashkent
+    - cron: "0 13 * * *"  # 18:00 Tashkent, backup in case GitHub skips the morning run
   workflow_dispatch:
   push:
     branches: [main]
