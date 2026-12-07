@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T13:33+05:00",
+ "updated": "2026-12-07T14:27+05:00",
  "events": [
   {
    "n": "National AI Hackathon 2026 - Grand Final (Tashkent)",
@@ -13,37 +13,15 @@
    "status": "Happening Now"
   },
   {
-   "n": "AI Ideathon 2026 — AI Alliance & School 21",
-   "s": "2026-12-05",
-   "e": "2026-12-06",
+   "n": "International Junior Informatics Olympiad (IJIO) 2026 — Global Finals, Tashkent",
+   "s": "2026-12-11",
+   "e": "2026-12-16",
    "city": "Tashkent",
-   "u": "https://eventflow.uz/en/events/ai-ideathon",
+   "u": "https://smo-testing.com/steam-ijio/",
    "src": "hackathons.uz",
-   "srcUrl": "https://hackathons.uz/en/event/?id=4168",
-   "note": "A two-day offline ideathon in Tashkent run by the AI Alliance NGO together with School 21, held at Ziyolilar Street 13 in the Mirzo Ulugbek district, 09:00-18:00 on both days. Students, developers, AI engineers, data ana…",
-   "status": "Happening Now"
-  },
-  {
-   "n": "Uzum Future Makers — Ideathon & Vibecoding Day",
-   "s": "2026-12-06",
-   "e": "2026-12-06",
-   "city": "Tashkent",
-   "u": "https://www.uzum-hackathon.com/",
-   "src": "hackathons.uz",
-   "srcUrl": "https://hackathons.uz/en/event/?id=4142",
-   "note": "Uzum Future Makers is a one-day competition for students of Tashkent universities, run by Uzum, Uzbekistan's largest tech ecosystem. Teams go from a raw problem statement to a working digital prototype between 09:30 and …",
-   "status": "Happening Now"
-  },
-  {
-   "n": "AI Ideathon Alliance School 21 Ташкенте",
-   "s": "2026-12-06",
-   "e": "2026-12-06",
-   "city": "Tashkent",
-   "u": "https://choyxona.tech/en/syvhk636/",
-   "src": "Startup Choyxona",
-   "srcUrl": "https://choyxona.tech/en/syvhk636/",
-   "note": "",
-   "status": ""
+   "srcUrl": "https://hackathons.uz/en/event/?id=4205",
+   "note": "Tashkent hosts two international school computing finals next week, not one. This calendar already lists the International Junior Cybersecurity Olympiad (IJCO) Global Finals for 11–16 December 2026. The organisers run a …",
+   "status": "Registration Opened"
   },
   {
    "n": "International Junior Cybersecurity Olympiad (IJCO) 2026 — Global Finals, Tashkent",
@@ -52,8 +30,8 @@
    "city": "Tashkent",
    "u": "https://smo-testing.com/steam-ijco/",
    "src": "hackathons.uz",
-   "srcUrl": "https://hackathons.uz/en/event/?id=3907",
-   "note": "Tashkent hosts the Global Finals of the International Junior Cybersecurity Olympiad (IJCO) from 11 to 16 December 2026, bringing school-age cybersecurity talent to Uzbekistan for a week of training and competition. The f…",
+   "srcUrl": "https://hackathons.uz/en/event/?id=4204",
+   "note": "Everything previously on this page about the contest itself checks out. Two things around it did not, and both are fixed here. First: this is one of five competitions, not a standalone final. The listing described the ol…",
    "status": "Registration Opened"
   }
  ],
