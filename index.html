@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hackathons in Tashkent</title>
 <meta name="description" content="Upcoming hackathons, ideathons and tech competitions in Tashkent. Updated every day.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1f3c88">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -25,7 +26,8 @@ a{color:inherit}
 /* top bar */
 .top{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none}
-.brand svg{width:26px;height:26px}
+.brand svg{width:34px;height:34px;flex:none}
+.wm{font:600 15px/1 Unbounded,Onest,sans-serif;letter-spacing:-.01em}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .lang button{border:0;background:none;color:var(--mute);font:600 13px Onest,sans-serif;min-width:40px;min-height:32px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -111,7 +113,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{text-decoration:un
 </head>
 <body>
 <div class="wrap top">
-<a class="brand" href="#upcoming"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f3c88"/><path fill="#fff" d="M16 5l3.2 5.6L25.5 9l-1.6 6.3L29 16l-5.1.7 1.6 6.3-6.3-1.6L16 27l-3.2-5.6L6.5 23l1.6-6.3L3 16l5.1-.7L6.5 9l6.3 1.6z" transform="translate(16 16) scale(.72) translate(-16 -16)"/></svg><span data-t="brand">Tashkent Hackathons</span></a>
+<a class="brand" href="#upcoming"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3c88"/><g transform="translate(32 32)"><rect x="-17" y="-17" width="34" height="34" rx="3" fill="#fff"/><rect x="-17" y="-17" width="34" height="34" rx="3" fill="#fff" transform="rotate(45)"/><path d="M-8 -7.5l7.5 7.5-7.5 7.5" fill="none" stroke="#1f3c88" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 8h7" stroke="#14a89b" stroke-width="4.6" stroke-linecap="round"/></g></svg><span class="wm" data-t="brand">Tashkent Hackathons</span></a>
 <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button></div>
 </div>
 
