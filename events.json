@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:00+05:00",
+ "updated": "2026-12-10T20:02+05:00",
  "events": [
   {
    "n": "National AI Hackathon 2026 - Grand Final (Tashkent)",
@@ -35,6 +35,17 @@
    "status": "Registration Opened"
   },
   {
+   "n": "AI & Fashion Hackathon with a prize fund of 18 million soums in Tashkent",
+   "s": "2026-12-12",
+   "e": "2026-12-14",
+   "city": "Tashkent",
+   "u": "https://choyxona.tech/en/eq5sdbzc/",
+   "src": "Startup Choyxona",
+   "srcUrl": "https://choyxona.tech/en/eq5sdbzc/",
+   "note": "",
+   "status": ""
+  },
+  {
    "n": "Registration for the Zero to One AI hackathon with a prize fund of 48 million soums has opened in Tashkent.",
    "s": "2026-12-14",
    "e": "2026-12-20",
@@ -44,9 +55,34 @@
    "srcUrl": "https://choyxona.tech/en/wp7b92pc/",
    "note": "",
    "status": ""
+  },
+  {
+   "n": "Zero to One AI Hackathon 2026",
+   "s": "2026-12-18",
+   "e": "2026-12-20",
+   "city": "Tashkent",
+   "u": "https://si-hackathon.uz/",
+   "src": "hackathons.uz",
+   "srcUrl": "https://hackathons.uz/en/event/?id=4241",
+   "note": "Zero to One is a 48-hour AI build sprint held at Founders Hub in Tashkent on 18-20 December 2026, organised by Stanbase and Founders Hub with Higgsfield as general partner. There is no fixed theme. Over the 48 hours part…",
+   "status": "Registration Opened"
   }
  ],
  "posts": [
+  {
+   "ch": "startupchoyxona",
+   "u": "https://t.me/startupchoyxona/4030",
+   "d": "2026-12-10",
+   "title": "AI & Fashion Hackathon с призовым фондом 18 млн сум в Ташкенте",
+   "text": "🇺🇿 AI & Fashion Hackathon с призовым фондом 18 млн сум в Ташкенте 12–14 декабря в учебном центре Skill Space состоится трёхдневный AI & Fashion Hackathon, посвящённый применению искусственного интеллекта в индустрии моды. Хакатон объединит программистов, специалистов в области искусственного интеллекта и fashion-индуст"
+  },
+  {
+   "ch": "startup_choyxona",
+   "u": "https://t.me/startup_choyxona/1135",
+   "d": "2026-12-10",
+   "title": "Toshkentda 18 mln so‘m mukofot jamg‘armasiga ega AI & Fashion Hackathon bo‘lib o‘tadi",
+   "text": "🏆 Toshkentda 18 mln so‘m mukofot jamg‘armasiga ega AI & Fashion Hackathon bo‘lib o‘tadi 12–14-dekabr kunlari Skill Space o‘quv markazida moda sanoatida sun’iy intellektdan foydalanishga bag‘ishlangan uch kunlik AI & Fashion Hackathon bo‘lib o‘tadi. Hakaton dasturchilar, sun’iy intellekt va moda sanoati mutaxassislarini"
+  },
   {
    "ch": "startupchoyxona",
    "u": "https://t.me/startupchoyxona/4025",
