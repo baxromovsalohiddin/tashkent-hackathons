@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T17:22+05:00",
+ "updated": "2026-12-10T09:00+05:00",
  "events": [
   {
    "n": "National AI Hackathon 2026 - Grand Final (Tashkent)",
@@ -33,6 +33,17 @@
    "srcUrl": "https://hackathons.uz/en/event/?id=4204",
    "note": "Everything previously on this page about the contest itself checks out. Two things around it did not, and both are fixed here. First: this is one of five competitions, not a standalone final. The listing described the ol…",
    "status": "Registration Opened"
+  },
+  {
+   "n": "Registration for the Zero to One AI hackathon with a prize fund of 48 million soums has opened in Tashkent.",
+   "s": "2026-12-14",
+   "e": "2026-12-20",
+   "city": "Tashkent",
+   "u": "https://choyxona.tech/en/wp7b92pc/",
+   "src": "Startup Choyxona",
+   "srcUrl": "https://choyxona.tech/en/wp7b92pc/",
+   "note": "",
+   "status": ""
   }
  ],
  "posts": [
