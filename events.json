@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T11:27+05:00",
+ "updated": "2026-12-12T20:22+05:00",
  "events": [
   {
    "n": "National AI Hackathon 2026 - Grand Final (Tashkent)",
@@ -46,6 +46,17 @@
    "status": ""
   },
   {
+   "n": "AI City Challenge — соревнование по искусственному интеллекту для школьников 5–11-х классов в Ташкенте",
+   "s": "2026-12-13",
+   "e": "2026-12-13",
+   "city": "Tashkent",
+   "u": "https://choyxona.tech/en/i8v7wvcb/",
+   "src": "Startup Choyxona",
+   "srcUrl": "https://choyxona.tech/en/i8v7wvcb/",
+   "note": "",
+   "status": ""
+  },
+  {
    "n": "Registration for the Zero to One AI hackathon with a prize fund of 48 million soums has opened in Tashkent.",
    "s": "2026-12-14",
    "e": "2026-12-20",
@@ -55,9 +66,38 @@
    "srcUrl": "https://choyxona.tech/en/wp7b92pc/",
    "note": "",
    "status": ""
+  },
+  {
+   "n": "Open Data Challenge Hackathon",
+   "s": "2026-12-19",
+   "e": "2026-12-21",
+   "city": "Tashkent",
+   "u": "https://datahack.uz/",
+   "src": "hackathons.uz",
+   "srcUrl": "https://hackathons.uz/en/event/?id=4270",
+   "note": "Open Data Challenge is Uzbekistan's annual open-data hackathon, returning on 19-21 December at Tashkent State University of Economics. Over three days participants build working digital products on top of public open dat…",
+   "status": "Registration Opened"
+  },
+  {
+   "n": "Global Game Jam 2027 — Tashkent (Blackforge & Sherdor Games)",
+   "s": "2027-01-25",
+   "e": "2027-01-31",
+   "city": "Tashkent",
+   "u": "https://globalgamejam.org/",
+   "src": "hackathons.uz",
+   "srcUrl": "https://hackathons.uz/en/event/?id=4269",
+   "note": "Tashkent is on the map for Global Game Jam 2027, the world's largest game-creation event. The local jam site is hosted by Blackforge & Sherdor Games at Alisher Navoi Street 11A, Tashkent. How it works Global Game Jam run…",
+   "status": "Registration Opened"
   }
  ],
  "posts": [
+  {
+   "ch": "startupbaseuz",
+   "u": "https://t.me/startupbaseuz/9522",
+   "d": "2026-12-12",
+   "title": "Final pitçlari yakunlandi — ertaga ğoliblarni taqdirlaymiz!",
+   "text": "🎙 Final pitçlari yakunlandi — ertaga ğoliblarni taqdirlaymiz! 11-dekabr kuni Tashkent University of Technology (TashTech) President Tech Award 2026 tanlovining 🥇 Best Startup Project final pitçlariga mezbonlik qildi. Unda 50 nafar iştirokçi öz mahsulotlarini hakamlar hay’atiga taqdim etdi. ℹ️ TashTech — IT, muhandislik"
+  },
   {
    "ch": "startupchoyxona",
    "u": "https://t.me/startupchoyxona/4030",
