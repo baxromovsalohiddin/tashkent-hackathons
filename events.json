@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T09:18+05:00",
+ "updated": "2026-12-14T20:17+05:00",
  "events": [
   {
    "n": "National AI Hackathon 2026 - Grand Final (Tashkent)",
@@ -32,17 +32,6 @@
    "src": "hackathons.uz",
    "srcUrl": "https://hackathons.uz/en/event/?id=4204",
    "note": "Everything previously on this page about the contest itself checks out. Two things around it did not, and both are fixed here. First: this is one of five competitions, not a standalone final. The listing described the ol…",
-   "status": "Happening Now"
-  },
-  {
-   "n": "AI & Fashion Hackathon 2026 — Skill Space",
-   "s": "2026-12-12",
-   "e": "2026-12-14",
-   "city": "Tashkent",
-   "u": "https://skillspace.uz/hackathon",
-   "src": "hackathons.uz",
-   "srcUrl": "https://hackathons.uz/en/event/?id=4283",
-   "note": "A three-day offline hackathon at the Skill Space learning centre in Tashkent that puts developers, AI engineers and fashion-industry professionals on the same teams to build technology solutions for the fashion sector. P…",
    "status": "Happening Now"
   },
   {
@@ -102,6 +91,20 @@
   }
  ],
  "posts": [
+  {
+   "ch": "startupchoyxona",
+   "u": "https://t.me/startupchoyxona/4042",
+   "d": "2026-12-14",
+   "title": "В Ташкенте пройдёт ежегодный хакатон Open Data Challenge",
+   "text": "🇺🇿 В Ташкенте пройдёт ежегодный хакатон Open Data Challenge 18–20 декабря в New Uzbekistan University состоится ежегодный хакатон Open Data Challenge, посвящённый разработке инновационных решений на основе открытых данных. Участникам предстоит разработать технологические решения, направленные на решение актуальных обще"
+  },
+  {
+   "ch": "startup_choyxona",
+   "u": "https://t.me/startup_choyxona/1141",
+   "d": "2026-12-14",
+   "title": "Toshkentda an’anaviy Open Data Challenge hakatoni bo‘lib o‘tadi",
+   "text": "🇺🇿 Toshkentda an’anaviy Open Data Challenge hakatoni bo‘lib o‘tadi 18–20-dekabr kunlari New Uzbekistan University’da ochiq ma’lumotlar asosida innovatsion yechimlarni ishlab chiqishga qaratilgan an’anaviy Open Data Challenge hakatoni bo‘lib o‘tadi. Ishtirokchilar dolzarb ijtimoiy va biznes muammolarini hal qilishga qar"
+  },
   {
    "ch": "startupchoyxona",
    "u": "https://t.me/startupchoyxona/4030",
