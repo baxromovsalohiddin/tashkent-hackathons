@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T19:10+05:00",
+ "updated": "2026-12-14T09:18+05:00",
  "events": [
   {
    "n": "National AI Hackathon 2026 - Grand Final (Tashkent)",
@@ -46,28 +46,6 @@
    "status": "Happening Now"
   },
   {
-   "n": "AI City Challenge — artificial intelligence competition for students in grades 5–11 in Tashkent",
-   "s": "2026-12-13",
-   "e": "2026-12-13",
-   "city": "Tashkent",
-   "u": "https://choyxona.tech/en/i8v7wvcb/",
-   "src": "Startup Choyxona",
-   "srcUrl": "https://choyxona.tech/en/i8v7wvcb/",
-   "note": "",
-   "status": ""
-  },
-  {
-   "n": "AI & Fashion Hackathon with a prize fund of 18 million soums in Tashkent",
-   "s": "2026-12-13",
-   "e": "2026-12-14",
-   "city": "Tashkent",
-   "u": "https://choyxona.tech/en/eq5sdbzc/",
-   "src": "Startup Choyxona",
-   "srcUrl": "https://choyxona.tech/en/eq5sdbzc/",
-   "note": "",
-   "status": ""
-  },
-  {
    "n": "Registration for the Zero to One AI hackathon with a prize fund of 48 million soums has opened in Tashkent.",
    "s": "2026-12-14",
    "e": "2026-12-20",
@@ -75,6 +53,17 @@
    "u": "https://choyxona.tech/en/wp7b92pc/",
    "src": "Startup Choyxona",
    "srcUrl": "https://choyxona.tech/en/wp7b92pc/",
+   "note": "",
+   "status": ""
+  },
+  {
+   "n": "AI & Fashion Hackathon with a prize fund of 18 million soums in Tashkent",
+   "s": "2026-12-14",
+   "e": "2026-12-14",
+   "city": "Tashkent",
+   "u": "https://choyxona.tech/en/eq5sdbzc/",
+   "src": "Startup Choyxona",
+   "srcUrl": "https://choyxona.tech/en/eq5sdbzc/",
    "note": "",
    "status": ""
   },
