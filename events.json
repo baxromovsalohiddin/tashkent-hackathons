@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T23:00+05:00",
+ "updated": "2026-12-19T10:55+05:00",
  "events": [
   {
    "n": "National AI Hackathon 2026 - Grand Final (Tashkent)",
@@ -13,17 +13,6 @@
    "status": "Happening Now"
   },
   {
-   "n": "Registration for the Zero to One AI hackathon with a prize fund of 48 million soums has opened in Tashkent.",
-   "s": "2026-12-18",
-   "e": "2026-12-20",
-   "city": "Tashkent",
-   "u": "https://choyxona.tech/en/wp7b92pc/",
-   "src": "Startup Choyxona",
-   "srcUrl": "https://choyxona.tech/en/wp7b92pc/",
-   "note": "",
-   "status": ""
-  },
-  {
    "n": "Open Data Challenge Hackathon",
    "s": "2026-12-19",
    "e": "2026-12-21",
@@ -32,7 +21,18 @@
    "src": "hackathons.uz",
    "srcUrl": "https://hackathons.uz/en/event/?id=4270",
    "note": "Open Data Challenge is Uzbekistan's annual open-data hackathon, returning on 19-21 December at Tashkent State University of Economics. Over three days participants build working digital products on top of public open dat…",
-   "status": "Registration Opened"
+   "status": "Happening Now"
+  },
+  {
+   "n": "Registration for the Zero to One AI hackathon with a prize fund of 48 million soums has opened in Tashkent.",
+   "s": "2026-12-19",
+   "e": "2026-12-20",
+   "city": "Tashkent",
+   "u": "https://choyxona.tech/en/wp7b92pc/",
+   "src": "Startup Choyxona",
+   "srcUrl": "https://choyxona.tech/en/wp7b92pc/",
+   "note": "",
+   "status": ""
   },
   {
    "n": "Global Game Jam 2027 — Tashkent (Blackforge & Sherdor Games)",
